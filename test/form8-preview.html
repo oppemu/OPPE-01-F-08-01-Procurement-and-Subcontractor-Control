@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดสอบฟอร์มจ้างเหมา OPPE-01-F-08-01</title>
+<style>
+:root{color-scheme:light;--navy:#163567;--ink:#17344c;--line:#bdcee2;--muted:#4d6277}*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:var(--ink);font:16px system-ui}main{max-width:840px;margin:24px auto;padding:clamp(14px,3vw,28px);background:white;border:1px solid var(--line);border-top:4px solid #d2a63b;border-radius:14px}.tag{display:inline-block;background:#fff0c7;color:#614700;border-radius:16px;padding:4px 9px;font-size:.86rem}h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.15rem}p,small{line-height:1.55}small,.legend{color:var(--muted)}section{padding:8px 0 20px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}label{display:grid;align-content:start;gap:4px;font-weight:700;min-width:0}small{font-weight:400}.star{color:#b42318;font-weight:800}input,select,button{font:inherit;margin:0}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;min-height:42px}select:disabled{color:var(--ink);background:#edf3fb;opacity:1}button{border:0;border-radius:9px;padding:10px 15px;color:white;background:var(--navy);cursor:pointer}button:hover{background:#235193}output{display:block;margin:10px 0;color:var(--navy);font-weight:650}.nowrap{white-space:nowrap}
+</style></head><body><main>
+<span class="tag">หน้าทดสอบ · ไม่บันทึกลงชีต</span><h1>ฟอร์มจ้างเหมา OPPE-01-F-08-01</h1>
+<p class="legend"><span class="star">*</span> หมายถึงช่องที่ต้องกรอกก่อนส่ง ถ้าไม่มีเอกสาร ให้ใส่ขีดกลาง <span class="nowrap">(-)</span> เฉพาะช่องที่ระบุว่าใส่ได้</p>
+<form id="form8Preview" onsubmit="return false">
+<section><h2>ข้อมูลใบสั่ง สัญญา และมูลค่า</h2>
+<div class="grid">
+<label><span>เลขที่ใบสั่ง (PO) <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderNumber" required aria-describedby="purchaseOrderNumberHelp"><small id="purchaseOrderNumberHelp">ดูช่องเลขที่ใบสั่งบนใบ PO หรือใส่ - ถ้าไม่มี</small></label>
+<label><span>วันที่ใบสั่ง <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="purchaseOrderDateHelp"><small id="purchaseOrderDateHelp">ดูวันที่ข้างเลขที่ใบสั่งบนใบ PO ไม่ใช่วันที่ประทับรับ</small></label>
+<label><span>เลขที่สัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractNumber" required aria-describedby="contractNumberHelp"><small id="contractNumberHelp">ดูช่องเลขที่สัญญา ไม่ใช่เลขที่ใบสั่ง หรือใส่ - ถ้าไม่มี</small></label>
+<label><span>วันที่ลงนามในสัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractSigningDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="contractSigningDateHelp"><small id="contractSigningDateHelp">ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง</small></label>
+<label><span>มูลค่าสุทธิ (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="contractValue" inputmode="decimal" required aria-describedby="contractValueHelp"><small id="contractValueHelp">ใช้ยอดมูลค่าสั่งซื้อ/จ้างสุทธิท้ายใบ PO</small></label>
+<label><span>มูลค่ารายงวด (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="installmentAmount" inputmode="decimal" required aria-describedby="installmentAmountHelp"><small id="installmentAmountHelp">กรอกยอดเฉพาะงวดนี้ ระบบไม่คำนวณจากยอดรวม หากไม่มีข้อมูลใส่ -</small></label>
+</div>
+</section>
+<section><h2>4. การจัดการการเปลี่ยนแปลง (MOC)</h2>
+<div class="grid">
+<label><span>ประเภทของการเปลี่ยนแปลง <span class="star" aria-hidden="true">*</span></span><select id="changeTypeInput" required><option value="">เลือก</option><option value="not-applicable">ไม่เข้าข่ายเกณฑ์ MOC</option><option value="permanent">การเปลี่ยนแปลงแบบถาวร</option><option value="temporary">การเปลี่ยนแปลงแบบชั่วคราว</option><option value="emergency">การเปลี่ยนแปลงกรณีฉุกเฉิน</option></select></label>
+<label><span>ระดับของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactLevelInput" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="low">ต่ำ</option><option value="medium">ปานกลาง</option><option value="high">สูง</option></select></label>
+<label><span>ลักษณะของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactCharacterInput" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="safety">ความปลอดภัยและอาชีวอนามัย</option><option value="environment">สิ่งแวดล้อม</option></select></label>
+<label><span>สถานะการทบทวนการประเมิน <span class="star" aria-hidden="true">*</span></span><select id="reviewStatusInput" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="not-needed">ไม่ต้องทบทวนการประเมินใหม่</option><option value="required">ต้องทบทวนหรือประเมินใหม่</option></select></label>
+<label><span>ผลลัพธ์และการจัดการ <span class="star" aria-hidden="true">*</span></span><select id="mitigationResultInput" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="accepted">ความเสี่ยงยอมรับได้</option><option value="controls">ต้องมีมาตรการควบคุมเพิ่มเติม</option><option value="improve">พบโอกาสในการปรับปรุง</option></select></label>
+</div>
+<output id="mocStatus" aria-live="polite"></output></section>
+<button type="submit">ตรวจข้อมูลก่อนส่ง</button>
+<output id="form8Status" aria-live="polite"></output>
+</form></main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const fieldRules=Object.freeze([
+  ['impactLevelInput','none'],
+  ['impactCharacterInput','none'],
+  ['reviewStatusInput','not-applicable'],
+  ['mitigationResultInput','not-applicable']
+]);
+function syncMoc(type) {
+  const inactive=type==='not-applicable';
+  for(const [id, value] of fieldRules) {
+    const field=byId(id);
+    if(inactive) field.value=value;
+    else if(field.disabled) field.value='';
+    field.disabled=inactive;
+  }
+  byId('mocStatus').textContent=inactive?'เติมหมวด 4 แล้ว: ไม่เข้าข่าย MOC และไม่มีผลกระทบ':'';
+}
+function parseAmount(raw,allowDash) {
+  const s=String(raw).trim();
+  if(allowDash&&s==='-')return '-';
+  if(!/^(?:\d{1,13}|\d{1,3}(?:,\d{3}){1,4})(?:\.\d{1,2})?$/.test(s))return null;
+  const v=s.replace(/,/g,'');
+  return v.split('.')[0].length<=13?v:null;
+}
+function setAmountValidity(field,allowDash) {
+  field.setCustomValidity(!field.value || parseAmount(field.value,allowDash)!==null?'':'กรอกยอดเป็นตัวเลข และมีทศนิยมไม่เกิน 2 ตำแหน่ง'+(allowDash?' หรือใส่ -':''));
+}
+const total=byId('contractValue'), installment=byId('installmentAmount'), selector=byId('changeTypeInput');
+selector.addEventListener('change',()=>syncMoc(selector.value));
+for(const [field,allowDash] of [[total,false],[installment,true]]) {
+  field.addEventListener('input',()=>setAmountValidity(field,allowDash));
+}
+byId('form8Preview').addEventListener('submit',e=>{
+  e.preventDefault();
+  setAmountValidity(total,false);setAmountValidity(installment,true);
+  if(!e.currentTarget.reportValidity())return;
+  const paid=parseAmount(installment.value,true);
+  const shown=paid==='-'?'-':new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(paid))+' บาท';
+  byId('form8Status').textContent='ตรวจแล้ว · ยอดรายงวด (รวม VAT): '+shown+' · ไม่ได้บันทึกข้อมูล';
+});
+</script></body></html>
