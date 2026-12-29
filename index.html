@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
+<style>.po-no-date{display:block;margin-top:.35rem;padding:.2rem .62rem;border:1px solid #c4d1e4;border-radius:6px;background:#f5f8fd;color:#153870;cursor:pointer}.po-no-date:hover{background:#e5effe}</style>
 </head>
 <body>
     
@@ -124,18 +125,28 @@
                         </div>
 
                         <div class="form-group">
-                            <label>เลขที่สัญญา</label>
-                            <input type="text" id="contractNumber" name="contractNumber" placeholder="ระบุเลขที่สัญญา" class="save-cache">
+                            <label for="contractNumber">เลขที่สัญญา (ดูช่องเลขที่สัญญา ไม่ใช่เลขที่ใบสั่ง)</label>
+                            <input type="text" id="contractNumber" name="contractNumber" placeholder="ระบุเลขที่สัญญา หรือ - ถ้าไม่มี" class="save-cache">
                         </div>
 
                         <!-- 1. วันที่ลงนามในสัญญา -->
 <div class="form-group">
-    <label for="contractSigningDate">วันที่ลงนามในสัญญา</label>
+    <label for="contractSigningDate">วันที่ลงนามในสัญญา (ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง)</label>
     <!-- หากใช้ Date Picker เดิมของระบบ ให้ใส่ Class ตามที่ระบบกำหนดไว้ -->
     <input type="text" id="contractSigningDate" name="contractSigningDate" class="form-control" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+    <button type="button" class="po-no-date" data-date-field="contractSigningDate" aria-label="ไม่มีวันที่ลงนามในสัญญา ให้ใส่ขีดกลาง">ใส่ - ถ้าไม่มีวันที่</button>
     <small id="contractSigningDateStatus" aria-live="polite"></small>
 </div>
 
+<div class="form-group">
+                            <label for="purchaseOrderNumber">เลขที่ใบสั่ง (ดูช่องเลขที่ใบสั่งบนใบ PO)</label>
+                            <input type="text" id="purchaseOrderNumber" name="purchaseOrderNumber" class="save-cache" placeholder="ระบุเลขที่ใบสั่ง หรือ - ถ้าไม่มี" maxlength="60" autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="purchaseOrderDate">วันที่ใบสั่ง (ดูช่องวันที่ของใบสั่งบนใบ PO)</label>
+                            <input type="text" id="purchaseOrderDate" name="purchaseOrderDate" class="form-control" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor:pointer;background-color:#fff;">
+                            <button type="button" class="po-no-date" data-date-field="purchaseOrderDate" aria-label="ไม่มีวันที่ใบสั่ง ให้ใส่ขีดกลาง">ใส่ - ถ้าไม่มีวันที่</button>
+                        </div>
                         <!-- แก้ไขคำใน Label ทั้ง 3 ช่องแล้ว -->
                         <div class="form-group">
                             <label>ชื่อประธานตรวจรับ</label>
