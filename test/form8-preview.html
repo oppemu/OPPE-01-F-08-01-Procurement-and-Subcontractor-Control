@@ -10,21 +10,21 @@
 <form id="form8Preview" onsubmit="return false">
 <section><h2>ข้อมูลใบสั่ง สัญญา และมูลค่า</h2>
 <div class="grid">
-<label><span>เลขที่ใบสั่ง (PO) <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderNumber" required aria-describedby="purchaseOrderNumberHelp"><small id="purchaseOrderNumberHelp">ดูช่องเลขที่ใบสั่งบนใบ PO หรือใส่ - ถ้าไม่มี</small></label>
-<label><span>วันที่ใบสั่ง <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="purchaseOrderDateHelp"><small id="purchaseOrderDateHelp">ดูวันที่ข้างเลขที่ใบสั่งบนใบ PO ไม่ใช่วันที่ประทับรับ</small></label>
-<label><span>เลขที่สัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractNumber" required aria-describedby="contractNumberHelp"><small id="contractNumberHelp">ดูช่องเลขที่สัญญา ไม่ใช่เลขที่ใบสั่ง หรือใส่ - ถ้าไม่มี</small></label>
-<label><span>วันที่ลงนามในสัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractSigningDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="contractSigningDateHelp"><small id="contractSigningDateHelp">ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง</small></label>
-<label><span>มูลค่าสุทธิ (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="contractValue" inputmode="decimal" required aria-describedby="contractValueHelp"><small id="contractValueHelp">ใช้ยอดมูลค่าสั่งซื้อ/จ้างสุทธิท้ายใบ PO</small></label>
-<label><span>มูลค่ารายงวด (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="installmentAmount" inputmode="decimal" required aria-describedby="installmentAmountHelp"><small id="installmentAmountHelp">กรอกยอดเฉพาะงวดนี้ ระบบไม่คำนวณจากยอดรวม หากไม่มีข้อมูลใส่ -</small></label>
+<label><span>เลขที่ใบสั่ง (PO) <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderNumber" name="purchaseOrderNumber" required aria-describedby="purchaseOrderNumberHelp"><small id="purchaseOrderNumberHelp">ดูช่องเลขที่ใบสั่งบนใบ PO หรือใส่ - ถ้าไม่มี</small></label>
+<label><span>วันที่ใบสั่ง <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderDate" name="purchaseOrderDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="purchaseOrderDateHelp"><small id="purchaseOrderDateHelp">ดูวันที่ข้างเลขที่ใบสั่งบนใบ PO ไม่ใช่วันที่ประทับรับ</small></label>
+<label><span>เลขที่สัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractNumber" name="contractNumber" required aria-describedby="contractNumberHelp"><small id="contractNumberHelp">ดูช่องเลขที่สัญญา ไม่ใช่เลขที่ใบสั่ง หรือใส่ - ถ้าไม่มี</small></label>
+<label><span>วันที่ลงนามในสัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractSigningDate" name="contractSigningDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="contractSigningDateHelp"><small id="contractSigningDateHelp">ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง</small></label>
+<label><span>มูลค่าสุทธิ (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="contractValue" name="contractValue" inputmode="decimal" required aria-describedby="contractValueHelp"><small id="contractValueHelp">ใช้ยอดมูลค่าสั่งซื้อ/จ้างสุทธิท้ายใบ PO</small></label>
+<label><span>มูลค่ารายงวด (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="installmentAmount" name="installmentAmount" inputmode="decimal" required aria-describedby="installmentAmountHelp"><small id="installmentAmountHelp">กรอกยอดเฉพาะงวดนี้ ระบบไม่คำนวณจากยอดรวม หากไม่มีข้อมูลใส่ -</small></label>
 </div>
 </section>
 <section><h2>4. การจัดการการเปลี่ยนแปลง (MOC)</h2>
 <div class="grid">
-<label><span>ประเภทของการเปลี่ยนแปลง <span class="star" aria-hidden="true">*</span></span><select id="changeTypeInput" required><option value="">เลือก</option><option value="not-applicable">ไม่เข้าข่ายเกณฑ์ MOC</option><option value="permanent">การเปลี่ยนแปลงแบบถาวร</option><option value="temporary">การเปลี่ยนแปลงแบบชั่วคราว</option><option value="emergency">การเปลี่ยนแปลงกรณีฉุกเฉิน</option></select></label>
-<label><span>ระดับของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactLevelInput" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="low">ต่ำ</option><option value="medium">ปานกลาง</option><option value="high">สูง</option></select></label>
-<label><span>ลักษณะของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactCharacterInput" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="safety">ความปลอดภัยและอาชีวอนามัย</option><option value="environment">สิ่งแวดล้อม</option></select></label>
-<label><span>สถานะการทบทวนการประเมิน <span class="star" aria-hidden="true">*</span></span><select id="reviewStatusInput" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="not-needed">ไม่ต้องทบทวนการประเมินใหม่</option><option value="required">ต้องทบทวนหรือประเมินใหม่</option></select></label>
-<label><span>ผลลัพธ์และการจัดการ <span class="star" aria-hidden="true">*</span></span><select id="mitigationResultInput" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="accepted">ความเสี่ยงยอมรับได้</option><option value="controls">ต้องมีมาตรการควบคุมเพิ่มเติม</option><option value="improve">พบโอกาสในการปรับปรุง</option></select></label>
+<label><span>ประเภทของการเปลี่ยนแปลง <span class="star" aria-hidden="true">*</span></span><select id="changeTypeInput" name="changeTypeDetail" required><option value="">เลือก</option><option value="not-applicable">ไม่เข้าข่ายเกณฑ์ MOC</option><option value="permanent">การเปลี่ยนแปลงแบบถาวร</option><option value="temporary">การเปลี่ยนแปลงแบบชั่วคราว</option><option value="emergency">การเปลี่ยนแปลงกรณีฉุกเฉิน</option></select></label>
+<label><span>ระดับของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactLevelInput" name="impactLevel" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="low">ต่ำ</option><option value="medium">ปานกลาง</option><option value="high">สูง</option></select></label>
+<label><span>ลักษณะของผลกระทบ <span class="star" aria-hidden="true">*</span></span><select id="impactCharacterInput" name="impactCharacter" required><option value="">เลือก</option><option value="none">ไม่มีผลกระทบ</option><option value="safety">ความปลอดภัยและอาชีวอนามัย</option><option value="environment">สิ่งแวดล้อม</option></select></label>
+<label><span>สถานะการทบทวนการประเมิน <span class="star" aria-hidden="true">*</span></span><select id="reviewStatusInput" name="reviewStatus" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="not-needed">ไม่ต้องทบทวนการประเมินใหม่</option><option value="required">ต้องทบทวนหรือประเมินใหม่</option></select></label>
+<label><span>ผลลัพธ์และการจัดการ <span class="star" aria-hidden="true">*</span></span><select id="mitigationResultInput" name="mitigationResult" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="accepted">ความเสี่ยงยอมรับได้</option><option value="controls">ต้องมีมาตรการควบคุมเพิ่มเติม</option><option value="improve">พบโอกาสในการปรับปรุง</option></select></label>
 </div>
 <output id="mocStatus" aria-live="polite"></output></section>
 <button type="submit">ตรวจข้อมูลก่อนส่ง</button>
@@ -49,6 +49,55 @@ function syncMoc(type) {
   }
   byId('mocStatus').textContent=inactive?'เติมหมวด 4 แล้ว: ไม่เข้าข่าย MOC และไม่มีผลกระทบ':'';
 }
+// Keep the existing Sheet vocabulary separate from the short text shown on screen.
+const mocSheetValues=Object.freeze({
+  changeTypeDetail:Object.freeze({
+    'not-applicable':'ไม่เข้าข่ายเกณฑ์ MOC (MOC Not Required) ตรวจสอบแล้วเป็นเพียงการซ่อมบำรุงปกติ หรือใช้สเปกเดิม',
+    permanent:'การเปลี่ยนแปลงแบบถาวร (Permanent) เปลี่ยนแปลงแล้วใช้งานตลอดไป ไม่กลับไปใช้แบบเดิม',
+    temporary:'การเปลี่ยนแปลงแบบชั่วคราว (Temporary) เปลี่ยนแปลงเฉพาะช่วงเวลาที่กำหนด เมื่อครบกำหนดจะกลับไปใช้แบบเดิม',
+    emergency:'การเปลี่ยนแปลงกรณีฉุกเฉิน (Emergency) การแก้ไขเร่งด่วนเพื่อป้องกันความสูญเสีย โดยไม่ได้วางแผนไว้ล่วงหน้า'
+  }),
+  impactLevel:Object.freeze({
+    none:'ไม่มีผลกระทบ (None) ไม่ส่งผลใดๆ ต่อความปลอดภัยและสิ่งแวดล้อม',
+    low:'ระดับต่ำ (Low) อาจเกิดผลกระทบเพียงเล็กน้อย สามารถควบคุมได้ด้วยวิธีปฏิบัติปกติ',
+    medium:'ระดับปานกลาง (Medium) มีโอกาสเกิดอันตรายหรือมลพิษ จำเป็นต้องมีมาตรการจัดการเพิ่มเติม',
+    high:'ระดับสูง (High) เสี่ยงต่ออันตรายร้ายแรงหรือมลพิษรุนแรง ต้องควบคุมอย่างเข้มงวดก่อนดำเนินการ'
+  }),
+  impactCharacter:Object.freeze({
+    none:'ไม่มีผลกระทบ (None) ไม่ส่งผลใดๆ ต่อความปลอดภัยและสิ่งแวดล้อม',
+    safety:'ด้านความปลอดภัยและอาชีวอนามัย (OH&S) เสี่ยงต่อการบาดเจ็บ โรคจากการทำงาน อัคคีภัย หรือกระทบสภาพแวดล้อม (แสง เสียง ความร้อน)',
+    environment:'ด้านสิ่งแวดล้อม (Environment) เสี่ยงต่อสารเคมีรั่วไหล น้ำเสีย มลพิษทางอากาศ หรือกากของเสียเพิ่มขึ้น'
+  }),
+  reviewStatus:Object.freeze({
+    'not-applicable':'ไม่เข้าข่าย',
+    'not-needed':'ไม่ต้องทบทวนประเมินความเสี่ยงใหม่ การประเมินความเสี่ยงเดิมครอบคลุมการเปลี่ยนแปลงนี้แล้ว',
+    required:'ต้องดำเนินการทบทวน/ประเมินความเสี่ยงใหม่ มีปัจจัยเสี่ยงใหม่ ต้องจัดทำแบบประเมินความเสี่ยง หรือประเด็นสิ่งแวดล้อมใหม่'
+  }),
+  mitigationResult:Object.freeze({
+    'not-applicable':'ไม่เข้าข่าย',
+    accepted:'ความเสี่ยงยอมรับได้ ระดับความเสี่ยงปลอดภัยเพียงพอ สามารถดำเนินการต่อได้เลย',
+    controls:'ต้องจัดทำมาตรการควบคุมเพิ่มเติม ความเสี่ยงสูงเกินไป ต้องมีมาตรการลดความเสี่ยงก่อนเริ่มงาน',
+    improve:'พบโอกาสในการปรับปรุง การเปลี่ยนแปลงนี้ส่งผลดี ช่วยลดความเสี่ยงหรือเพิ่มประสิทธิภาพรักษ์โลก'
+  })
+});
+function form8PreviewPayload(form) {
+  const data = new FormData(form);
+  const take = (name, option) => {
+    const options=mocSheetValues[name];
+    if(!Object.prototype.hasOwnProperty.call(options,option)) throw new Error('กรุณากรอกหมวด 4 ให้ครบ');
+    data.set(name,options[option]);
+  };
+  take('changeTypeDetail',byId('changeTypeInput').value);
+  const inactive=byId('changeTypeInput').value==='not-applicable';
+  for(const [id, fallback] of fieldRules) {
+    const field=byId(id);
+    // Disabled inputs are omitted by FormData. Explicitly serialize all four.
+    const option=inactive?fallback:field.value;
+    if(!inactive && option==='not-applicable') throw new Error('กรุณาทบทวนผลหมวด 4 เมื่อเปลี่ยนประเภทงาน');
+    take(field.name,option);
+  }
+  return Object.fromEntries(data.entries());
+}
 function parseAmount(raw,allowDash) {
   const s=String(raw).trim();
   if(allowDash&&s==='-')return '-';
@@ -68,8 +117,11 @@ byId('form8Preview').addEventListener('submit',e=>{
   e.preventDefault();
   setAmountValidity(total,false);setAmountValidity(installment,true);
   if(!e.currentTarget.reportValidity())return;
-  const paid=parseAmount(installment.value,true);
+  let payload;
+  try { payload=form8PreviewPayload(e.currentTarget); }
+  catch(error) { byId('form8Status').textContent=error.message;return; }
+  const paid=parseAmount(payload.installmentAmount,true);
   const shown=paid==='-'?'-':new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(paid))+' บาท';
-  byId('form8Status').textContent='ตรวจแล้ว · ยอดรายงวด (รวม VAT): '+shown+' · ไม่ได้บันทึกข้อมูล';
+  byId('form8Status').textContent='ตรวจแล้ว · ยอดรายงวด (รวม VAT): '+shown+' · ข้อมูลหมวด 4 ครบ · ไม่ได้บันทึกข้อมูล';
 });
 </script></body></html>
