@@ -4,6 +4,7 @@
 <title>ทดสอบฟอร์มจ้างเหมา OPPE-01-F-08-01</title>
 <style>
 :root{color-scheme:light;--navy:#163567;--ink:#17344c;--line:#bdcee2;--muted:#4d6277}*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:var(--ink);font:16px system-ui}main{max-width:840px;margin:24px auto;padding:clamp(14px,3vw,28px);background:white;border:1px solid var(--line);border-top:4px solid #d2a63b;border-radius:14px}.tag{display:inline-block;background:#fff0c7;color:#614700;border-radius:16px;padding:4px 9px;font-size:.86rem}h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.15rem}p,small{line-height:1.55}small,.legend{color:var(--muted)}section{padding:8px 0 20px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}label{display:grid;align-content:start;gap:4px;font-weight:700;min-width:0}small{font-weight:400}.star{color:#b42318;font-weight:800}input,select,button{font:inherit;margin:0}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;min-height:42px}select:disabled{color:var(--ink);background:#edf3fb;opacity:1}button{border:0;border-radius:9px;padding:10px 15px;color:white;background:var(--navy);cursor:pointer}button:hover{background:#235193}output{display:block;margin:10px 0;color:var(--navy);font-weight:650}.nowrap{white-space:nowrap}
+.ev-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:10px}.ev-grid li{min-width:0;background:#f2f7ff;border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;gap:6px}.ev-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:white;border-radius:6px}.ev-grid span{overflow-wrap:anywhere;font-size:.86rem}.ev-grid button{width:100%;background:white;color:var(--navy);border:1px solid var(--line);padding:5px}.ev-grid button:hover{background:#dae9ff}.ev-file{max-width:475px}button:disabled,input:disabled{opacity:.55;cursor:wait}
 </style></head><body><main>
 <span class="tag">หน้าทดสอบ · ไม่บันทึกลงชีต</span><h1>ฟอร์มจ้างเหมา OPPE-01-F-08-01</h1>
 <p class="legend"><span class="star">*</span> หมายถึงช่องที่ต้องกรอกก่อนส่ง ถ้าไม่มีเอกสาร ให้ใส่ขีดกลาง <span class="nowrap">(-)</span> เฉพาะช่องที่ระบุว่าใส่ได้</p>
@@ -27,6 +28,11 @@
 <label><span>ผลลัพธ์และการจัดการ <span class="star" aria-hidden="true">*</span></span><select id="mitigationResultInput" name="mitigationResult" required><option value="">เลือก</option><option value="not-applicable" hidden>ไม่เข้าข่าย</option><option value="accepted">ความเสี่ยงยอมรับได้</option><option value="controls">ต้องมีมาตรการควบคุมเพิ่มเติม</option><option value="improve">พบโอกาสในการปรับปรุง</option></select></label>
 </div>
 <output id="mocStatus" aria-live="polite"></output></section>
+<section id="form8Evidence" aria-labelledby="form8EvidenceTitle"><h2 id="form8EvidenceTitle">รูปหลักฐานการควบคุมงาน</h2>
+<p class="legend" id="evidenceHelp">แนบรูปหน้างานของงวดนี้ เช่น จุดที่ตรวจหรือผลหลังดำเนินงาน เลือกได้หลายรูป (ไม่บังคับ)</p>
+<label class="ev-file"><span>เลือกรูปจากเครื่อง</span><input id="evidencePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="evidenceHelp"></label>
+<output id="evidenceStatus" aria-live="polite"></output><ul id="evidenceList" class="ev-grid"></ul>
+<small>หน้าทดสอบจะแสดงรูปตัวอย่างก่อนส่งเท่านั้น ยังไม่อัปโหลดขึ้นไดรฟ์หรือบันทึกลงชีต</small></section>
 <button type="submit">ตรวจข้อมูลก่อนส่ง</button>
 <output id="form8Status" aria-live="polite"></output>
 </form></main>
@@ -98,6 +104,87 @@ function form8PreviewPayload(form) {
   }
   return Object.fromEntries(data.entries());
 }
+
+const evidenceLimits=Object.freeze({count:6,rawBytes:25*1024*1024,bytes:1000000,edge:1600,minEdge:700});
+const evidenceTypes=new Set(['image/jpeg','image/png','image/webp']);
+const evidenceState={pending:false,photos:[]};
+const evidenceInput=byId('evidencePhotos'), evidenceList=byId('evidenceList'), evidenceStatus=byId('evidenceStatus');
+function signatureOfEvidence(bytes){
+  const u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
+  if(u.length>=3&&u[0]===255&&u[1]===216&&u[2]===255)return 'image/jpeg';
+  if(u.length>=8&&[137,80,78,71,13,10,26,10].every((b,i)=>u[i]===b))return 'image/png';
+  if(u.length>=12&&u[0]===82&&u[1]===73&&u[2]===70&&u[3]===70&&u[8]===87&&u[9]===69&&u[10]===66&&u[11]===80)return 'image/webp';
+  return '';
+}
+async function readEvidenceImage(file){
+  if(!file.size||file.size>evidenceLimits.rawBytes)throw new Error('รูปต้นฉบับใหญ่เกินไปหรือไม่มีข้อมูล');
+  const type=signatureOfEvidence(await file.slice(0,12).arrayBuffer());
+  if(!evidenceTypes.has(type))throw new Error('เลือกรูป JPG, PNG หรือ WebP');
+  const src=URL.createObjectURL(new Blob([file],{type}));
+  let image=null;
+  try{
+    image=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('เปิดรูปนี้ไม่ได้'));img.src=src;});
+    const longEdge=Math.max(image.naturalWidth,image.naturalHeight);
+    if(!longEdge||image.naturalWidth*image.naturalHeight>45000000)throw new Error('รูปมีความละเอียดสูงเกินไป');
+    const canvas=document.createElement('canvas');
+    const start=Math.min(evidenceLimits.edge,longEdge);
+    const edges=[start,Math.min(start,1200),Math.min(start,950),Math.min(start,evidenceLimits.minEdge)];
+    for(const edge of new Set(edges)){
+      canvas.width=Math.max(1,Math.round(image.naturalWidth*edge/longEdge));
+      canvas.height=Math.max(1,Math.round(image.naturalHeight*edge/longEdge));
+      const context=canvas.getContext('2d');
+      if(!context)throw new Error('เบราว์เซอร์นี้เตรียมรูปไม่ได้');
+      context.fillStyle='#fff';context.fillRect(0,0,canvas.width,canvas.height);
+      context.drawImage(image,0,0,canvas.width,canvas.height);
+      for(const quality of [0.86,0.73,0.57,0.42]){
+        const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+        if(blob&&blob.type==='image/jpeg'&&blob.size>0&&blob.size<=evidenceLimits.bytes)return blob;
+      }
+    }
+    throw new Error('ย่อรูปไม่ได้ กรุณาเลือกรูปอื่น');
+  }finally{URL.revokeObjectURL(src);}
+}
+function renderEvidence(message=''){
+  evidenceList.replaceChildren();
+  evidenceState.photos.forEach((photo,index)=>{
+    const item=document.createElement('li');
+    const image=document.createElement('img');image.src=photo.url;image.alt='รูปหลักฐาน '+(index+1);
+    const label=document.createElement('span');label.textContent=photo.name;
+    const remove=document.createElement('button');remove.type='button';remove.textContent='เอารูปออก';remove.disabled=evidenceState.pending;remove.setAttribute('aria-label','เอารูป '+photo.name+' ออก');
+    remove.addEventListener('click',()=>{const at=evidenceState.photos.indexOf(photo);if(at<0||evidenceState.pending)return;URL.revokeObjectURL(photo.url);evidenceState.photos.splice(at,1);renderEvidence();});
+    item.append(image,label,remove);evidenceList.append(item);
+  });
+  evidenceStatus.textContent=message||(evidenceState.photos.length?'แนบแล้ว '+evidenceState.photos.length+' รูป':'ยังไม่ได้แนบรูป');
+}
+evidenceInput.addEventListener('change',async ()=>{
+  if(evidenceState.pending)return;
+  const files=Array.from(evidenceInput.files||[]);
+  if(!files.length)return;
+  evidenceInput.value='';evidenceInput.disabled=true;evidenceState.pending=true;
+  renderEvidence('กำลังเตรียมรูป…');
+  const errors=[];
+  try{
+    for(const f of files){
+      if(evidenceState.photos.length>=evidenceLimits.count){errors.push('แนบได้สูงสุด '+evidenceLimits.count+' รูป');break;}
+      const key=f.name+'\u0000'+f.size+'\u0000'+f.lastModified;
+      if(evidenceState.photos.some(photo=>photo.key===key))continue;
+      try{
+        const blob=await readEvidenceImage(f);
+        evidenceState.photos.push({key,name:f.name,blob,url:URL.createObjectURL(blob)});
+      }catch(err){errors.push(f.name+': '+(err?.message||'เตรียมรูปไม่สำเร็จ'));}
+    }
+  }finally{
+    evidenceState.pending=false;evidenceInput.disabled=false;
+    renderEvidence(errors.length?'แนบแล้ว '+evidenceState.photos.length+' รูป · '+errors.join(' · '):'');
+  }
+});
+renderEvidence();
+// The test payload includes only safe metadata; file bodies stay in browser memory.
+function previewEvidenceMetadata(){
+  if(evidenceState.pending)throw new Error('รอให้เตรียมรูปเสร็จก่อน');
+  return evidenceState.photos.map(({blob},index)=>({position:index+1,mime:blob.type,bytes:blob.size}));
+}
+
 function parseAmount(raw,allowDash) {
   const s=String(raw).trim();
   if(allowDash&&s==='-')return '-';
@@ -118,10 +205,10 @@ byId('form8Preview').addEventListener('submit',e=>{
   setAmountValidity(total,false);setAmountValidity(installment,true);
   if(!e.currentTarget.reportValidity())return;
   let payload;
-  try { payload=form8PreviewPayload(e.currentTarget); }
+  try { payload=form8PreviewPayload(e.currentTarget);payload.evidencePhotos=previewEvidenceMetadata(); }
   catch(error) { byId('form8Status').textContent=error.message;return; }
   const paid=parseAmount(payload.installmentAmount,true);
   const shown=paid==='-'?'-':new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}).format(Number(paid))+' บาท';
-  byId('form8Status').textContent='ตรวจแล้ว · ยอดรายงวด (รวม VAT): '+shown+' · ข้อมูลหมวด 4 ครบ · ไม่ได้บันทึกข้อมูล';
+  byId('form8Status').textContent='ตรวจแล้ว · ยอดรายงวด (รวม VAT): '+shown+' · รูปหลักฐาน '+payload.evidencePhotos.length+' รูป · ไม่ได้บันทึกข้อมูล';
 });
 </script></body></html>
