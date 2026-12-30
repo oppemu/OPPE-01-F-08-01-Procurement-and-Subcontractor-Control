@@ -1,1 +1,774 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>ฟอร์ม 8 · ทดสอบเข้าสู่ระบบมหิดล</title><link rel="stylesheet" href="style.css"><script src="auth-mahidol.js" defer></script></head><body><main id="appContainer" class="app-container compact"><div class="auth-section"><img src="LOGO.png" alt="กองกายภาพและสิ่งแวดล้อม" class="org-logo"><h2>ฟอร์มจ้างเหมา · ทดสอบเข้าสู่ระบบมหิดล</h2><p id="authSubtitle">ทดสอบเฉพาะการเข้าสู่ระบบและเติมข้อมูลผู้กรอก</p><div id="emailInputGroup"><button id="verifyEmailBtn" class="primary-btn" type="button">เข้าสู่ระบบ</button></div><p id="signInNote" role="status"></p><div id="verifiedUserGroup" hidden><strong id="displayEmail"></strong> <button class="edit-btn" type="button">กลับหน้าเข้าสู่ระบบ</button></div></div><section id="mainFormContent" class="form-content" hidden><div class="user-profile-card"><h3>ข้อมูลผู้กรอกแบบฟอร์ม</h3><div class="profile-row"><label class="profile-label" for="recorderName">ชื่อ-นามสกุล</label><input class="profile-input" id="recorderName" readonly></div><div class="profile-row"><label class="profile-label" for="position">ตำแหน่ง</label><input class="profile-input" id="position" readonly></div><div class="profile-row"><label class="profile-label" for="departmentName">หน่วยงาน</label><input class="profile-input" id="departmentName" readonly></div><p role="status">เข้าสู่ระบบสำเร็จ หน้านี้ไม่บันทึกลงชีท</p></div></section></main><script>function expandForm(){document.getElementById('emailInputGroup').hidden=true;document.getElementById('verifiedUserGroup').hidden=false;document.getElementById('mainFormContent').hidden=false;document.getElementById('appContainer').classList.replace('compact','expanded');} function resetEmail(){document.getElementById('emailInputGroup').hidden=false;document.getElementById('verifiedUserGroup').hidden=true;document.getElementById('mainFormContent').hidden=true;document.getElementById('appContainer').classList.replace('expanded','compact');}</script><style>[hidden]{display:none!important}#mainFormContent:not([hidden]){display:block}</style></body></html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OPPE-01-F-08-01 - มหาวิทยาลัยมหิดล</title>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- กล่องหลัก (จะขยายขนาดเมื่อกรอกอีเมลผ่าน) -->
+    <div id="appContainer" class="app-container compact">
+        
+        <!-- ส่วนหัวและตรวจสอบอีเมล (แสดงตลอด) -->
+        <div class="auth-section">
+            <img src="LOGO.png" alt="โลโก้กองกายภาพและสิ่งแวดล้อม" class="org-logo">
+            <h2>OPPE-01-F-08-01-แบบฟอร์มการจัดซื้อจัดจ้างและการควบคุมผู้รับเหมา</h2>
+            <p id="authSubtitle">ฉบับทดสอบ · กดเข้าสู่ระบบเพื่อเติมชื่อ ตำแหน่ง และหน่วยงาน</p>
+            
+            <div id="emailInputGroup" class="email-input-group">
+                <input type="hidden" id="startEmail" value="tester@example.invalid">
+                <button type="button" id="verifyEmailBtn" class="primary-btn" onclick="checkEmailAndProceed()">เข้าสู่ระบบ (บัญชีทดสอบ)</button>
+            </div>
+            
+            <!-- แสดงเมื่อตรวจสอบผ่านแล้ว -->
+            <div id="verifiedUserGroup" class="verified-user-group" style="display: none;">
+                <p>เข้าสู่ระบบด้วย: <strong id="displayEmail"></strong> <span class="edit-btn" onclick="resetEmail()">[ออกจากบัญชีทดสอบ]</span></p>
+            </div>
+        </div>
+
+        <!-- ส่วนฟอร์มหลัก (ซ่อนไว้และจะกางออก) -->
+        <div id="mainFormContent" class="form-content" style="display: none;">
+            <form id="mahidolForm" onsubmit="event.preventDefault();return false;">
+                <p><small>เครื่องหมาย <strong>*</strong> คือช่องที่ต้องกรอก · ใช้ข้อมูลตัวอย่างเท่านั้น ไม่บันทึกลงชีทจริง</small></p>
+                <!-- ซ่อนค่าอีเมลและวันที่ส่งไปกับฟอร์ม -->
+                <input type="hidden" id="hiddenEmail" name="email">
+                <input type="hidden" id="entryDate" name="entryDate">
+                <input type="hidden" id="department" name="department">
+
+                <!-- Section 1: ข้อมูลผู้กรอกแบบฟอร์ม -->
+                <div class="user-profile-card">
+                    <h3>1. ข้อมูลผู้กรอกแบบฟอร์ม</h3>
+                    
+                    <div class="profile-row">
+                        <div class="profile-label">วันที่กรอกข้อมูล :</div>
+                        <div class="profile-value">
+                            <input type="text" class="profile-input" id="displayThaiDateInput" disabled>
+                        </div>
+                    </div>
+
+                    <div class="profile-row">
+                        <div class="profile-label">ชื่อ-นามสกุล :</div>
+                        <div class="profile-value">
+                            <input type="text" class="profile-input" id="recorderName" name="recorderName" readonly>
+                        </div>
+                    </div>
+
+                    <div class="profile-row">
+                        <div class="profile-label">ตำแหน่ง :</div>
+                        <div class="profile-value">
+                            <input type="text" class="profile-input" id="position" name="position" readonly>
+                        </div>
+                    </div>
+
+                    <div class="profile-row">
+                        <div class="profile-label">หน่วยงาน :</div>
+                        <div class="profile-value">
+                            <input type="text" class="profile-input" id="departmentName" name="departmentName" readonly>
+                        </div>
+                    </div>
+
+                    <div class="profile-row">
+                        <div class="profile-label">E-Mail :</div>
+                        <div class="profile-value">
+                            <input type="text" class="profile-input" id="email" name="email" readonly>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: รายละเอียดงานและสัญญา -->
+                <div class="form-section">
+                    <h3>2. รายละเอียดงานและสัญญา</h3>
+                    <div class="grid-container">
+
+                        <!-- 1. ปรับช่อง Input ของเดิม -->
+<div class="form-group">
+    <label>ปีงบประมาณของสัญญา</label>
+    <input type="text" id="fiscalYear" name="budgetYear" value="" readonly onclick="openYearModal()" placeholder="กรุณาเลือกปีงบประมาณก่อน" style="cursor: pointer;">
+</div>
+
+<div id="yearModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>เลือกปีงบประมาณ</h3>
+            <span class="modal-close" onclick="closeYearModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <!-- คอนเทนเนอร์สำหรับแสดงตัวเลือกปี -->
+            <ul id="yearListContainer" class="category-list"></ul>
+        </div>
+    </div>
+</div>
+                        
+                        <div class="form-group">
+                            <label>สถานที่ดำเนินการ</label>
+                            <input type="text" id="locationInput" name="location" placeholder="คลิกเพื่อเลือกสถานที่" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>หมวดหมู่งาน</label>
+                            <input type="text" id="categoryInput" name="category" placeholder="คลิกเพื่อเลือกหมวดหมู่งาน" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ชื่อ-รหัส-ระเบียบปฏิบัติ (P/WI)</label>
+                            <input type="text" id="pwiInput" name="pwiCode" placeholder="พิมพ์ระบุ P/WI">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">เรื่องที่ดำเนินการ <span aria-hidden="true">*</span></label>
+                            <input type="text" id="subject" name="subject" placeholder="คลิกเพื่อเลือกเรื่องที่ดำเนินการ" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contractNumber">เลขที่สัญญา (ดูจากสัญญา ถ้าไม่มีให้ใส่ -)</label>
+                            <input type="text" id="contractNumber" name="contractNumber" placeholder="ระบุเลขที่สัญญา" class="save-cache">
+                        </div>
+
+                        <div class="form-group"><label for="purchaseOrderNumber">เลขที่ใบสั่ง (PO)</label><input id="purchaseOrderNumber" name="purchaseOrderNumber" type="text" placeholder="ดูเลขที่จากใบ PO ถ้าไม่มีให้เว้นว่าง"></div>
+                        <div class="form-group"><label for="purchaseOrderDate">วันที่ใบสั่ง (วันที่ระบุในใบ PO)</label><input id="purchaseOrderDate" name="purchaseOrderDate" type="date"><small>ถ้าไม่พบวันที่ ให้เว้นว่าง ระบบใส่ - ให้</small></div>
+                        <!-- 1. วันที่ลงนามในสัญญา -->
+<div class="form-group">
+    <label for="contractSigningDate">วันที่ลงนามในสัญญา (ดูจากสัญญา ไม่ใช้วันที่ PO)</label>
+    <!-- หากใช้ Date Picker เดิมของระบบ ให้ใส่ Class ตามที่ระบบกำหนดไว้ -->
+    <input type="text" id="contractSigningDate" name="contractSigningDate" class="form-control" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+    <small id="contractSigningDateStatus" aria-live="polite">ถ้าไม่พบวันที่ ให้เว้นว่าง ระบบใส่ - ให้</small>
+</div>
+
+                        <!-- แก้ไขคำใน Label ทั้ง 3 ช่องแล้ว -->
+                        <div class="form-group">
+                            <label>ชื่อประธานตรวจรับ</label>
+                            <input type="text" id="committeeChair" name="committeeChairDisplay" placeholder="ระบุชื่อ-นามสกุล" class="save-cache">
+                            <input type="hidden" id="committeeChairName" name="committeeChair">
+                            <input type="hidden" id="committeeChairPosition" name="committeeChairPosition">
+                            <small id="committeeChairStatus" aria-live="polite"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ชื่อหัวหน้าผู้ควบคุมงาน</label>
+                            <input type="text" id="chiefSupervisor" name="chiefSupervisorDisplay" placeholder="ระบุชื่อ-นามสกุล" class="save-cache">
+                            <input type="hidden" id="chiefSupervisorName" name="chiefSupervisor">
+                            <input type="hidden" id="chiefSupervisorPosition" name="chiefSupervisorPosition">
+                            <small id="chiefSupervisorStatus" aria-live="polite"></small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>ชื่อผู้ควบคุมงาน</label>
+                            <input type="text" id="supervisorPopupTrigger" placeholder="คลิกเพื่อจัดการผู้ควบคุมงาน" readonly style="cursor: pointer; background-color: #fff;">
+                            <!-- Hidden input ไว้เก็บข้อมูลรายชื่อเป็น JSON -->
+                            <input type="hidden" id="supervisorsData" name="supervisorsData">
+                            <input type="hidden" id="supervisorsPeople" name="supervisorsPeople">
+                        </div>
+
+                        <!-- ข้อมูลส่วนที่เหลือของสัญญา -->
+                        <div class="form-group">
+                            <label>ชื่อบริษัทดำเนินการ</label>
+                            <input type="text" name="companyName">
+                        </div>
+
+                        <div class="form-group">
+                            <label>วันที่เริ่มสัญญา</label>
+                            <input type="text" id="contractStart" name="contractStart" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>วันที่สิ้นสุดสัญญา</label>
+                            <input type="text" id="contractEnd" name="contractEnd" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>จำนวนวันตามสัญญา</label>
+                            <input type="number" id="contractDays" name="contractDays" readonly class="readonly-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contractValue">มูลค่าสุทธิ (รวม VAT) <span aria-hidden="true">*</span></label>
+                            <small>ใช้ยอด “มูลค่าสั่งซื้อ/จ้างสุทธิ” จากใบ PO</small>
+                            <input type="text" id="contractValue" name="contractValue" required inputmode="decimal" placeholder="เช่น 1,000,000.00 บาท">
+                        </div>
+
+                        <div class="form-group">
+                            <label>เข้าทำงานตามสัญญา (ครั้งทั้งหมด)</label>
+                            <input type="number" id="contractVisits" name="contractVisits" placeholder="เช่น 12">
+                        </div>
+
+                        <div class="form-group">
+                            <label>เข้าดำเนินการครั้งที่</label>
+                            <input type="text" id="currentVisit" name="currentVisit" placeholder="คำนวณอัตโนมัติ (เช่น 1/12)" readonly class="readonly-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="accumulatedMoney">มูลค่ารายงวด (รวม VAT) <span aria-hidden="true">*</span></label>
+                            <small>กรอกยอดจริงของงวดนี้เอง ระบบไม่หารจากยอดรวม</small>
+                            <input type="text" id="accumulatedMoney" name="installmentAmount" required inputmode="decimal" placeholder="บาท">
+                        </div>
+
+                        <div class="form-group">
+                            <label>วันที่เข้าดำเนินการ</label>
+                            <input type="text" id="workStart" name="workStart" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>วันที่ดำเนินการแล้วเสร็จ</label>
+                            <input type="text" id="workEnd" name="workEnd" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+                        </div>
+
+                        <div class="form-group">
+                            <label>จำนวนวันที่ใช้ดำเนินการ</label>
+                            <input type="number" id="workDays" name="workDays" readonly class="readonly-input">
+                        </div>
+
+                        <div class="form-group">
+                            <label>จำนวนคนปฏิบัติงานตามสัญญา</label>
+                            <input type="text" class="form-control" name="expectedWorkers" id="contract_workers">
+                        </div>
+
+                        <div class="form-group">
+                            <label>จำนวนคนที่มาปฏิบัติงานจริง</label>
+                            <input type="text" class="form-control" name="actualWorkers" id="actual_workers">
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>3. การคัดกรองบุคคลก่อนเข้าพื้นที่และการควบคุมความปลอดภัย</h3>
+                    <div class="grid-container">
+                        <div class="form-group">
+                            <label>ประเภทการตรวจสุขภาพ</label>
+                            <input type="text" id="healthCheckTypeInput" name="healthCheckType" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ผลการประเมินความพร้อมสุขภาพ</label>
+                            <input type="text" id="healthCheckResultInput" name="healthCheckResult" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>สถานะการอบรม COSHEM</label>
+                            <input type="text" id="coshemInput" name="coshem" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ผลตรวจสอบประวัติอาชญากรรม</label>
+                            <input type="text" id="criminalCheckInput" name="criminalCheck" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ผลตรวจสอบสารเสพติด</label>
+                            <input type="text" id="drugTestInput" name="drugTest" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ใบอนุญาตทำงาน (Work Permit)</label>
+                            <input type="text" id="workPermitInput" name="workPermit" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>สถานะใบอนุญาตทำงาน (Permit Status)</label>
+                            <input type="text" id="permitStatusInput" name="permitStatus" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>อุปกรณ์ป้องกัน (PPE) เลือกได้หลายรายการ</label>
+                            <input type="text" id="ppeInput" name="ppe" placeholder="คลิกเพื่อเลือกรายการ PPE" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>สถานะการอนุมัติใช้งานสารเคมีและSDS</label>
+                            <input type="text" id="sdsStatusInput" name="sdsStatus" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ระบุชื่อสารเคมีที่ใช้</label>
+                            <input type="text" id="sdsNameInput" name="sdsName" placeholder="คลิกเพื่อเลือกสารเคมี" readonly class="popup-input save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ประเภทความเป็นอันตรายที่มักจะพบ</label>
+                            <input type="text" id="hazardTypeInput" name="hazardType" placeholder="คลิกเพื่อเลือก หรือดึงจากสารเคมี" readonly class="popup-input save-cache">
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 4: การจัดการการเปลี่ยนแปลง Management of Change (MOC) -->
+<div class="form-section">
+    <h3>4. การจัดการการเปลี่ยนแปลง Management of Change (MOC)</h3>
+    <div class="grid-container">
+        <div class="form-group">
+            <label>ประเภทของการเปลี่ยนแปลง</label>
+            <input type="text" id="changeTypeInput" name="changeTypeDetail" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+        </div>
+
+        <div class="form-group">
+            <label>ระดับของผลกระทบ</label>
+            <input type="text" id="impactLevelInput" name="impactLevel" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+        </div>
+
+        <div class="form-group">
+            <label>ลักษณะของผลกระทบ</label>
+            <input type="text" id="impactCharacterInput" name="impactCharacter" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+        </div>
+
+        <div class="form-group">
+            <label>สถานการณ์ทบทวนการประเมิน</label>
+            <input type="text" id="reviewStatusInput" name="reviewStatus" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+        </div>
+
+        <div class="form-group">
+            <label>ผลลัพธ์และการจัดการ</label>
+            <input type="text" id="mitigationResultInput" name="mitigationResult" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+        </div>
+    </div>
+</div>
+
+                <!-- Section 5: สถานะและรายละเอียดเพิ่มเติม -->
+                <div class="form-section">
+                    <h3>5. สถานะและรายละเอียดเพิ่มเติม</h3>
+                    <div class="grid-container">
+                        <div class="form-group">
+                            <label>สถานะงาน (Job Status)</label>
+                            <input type="text" id="jobStatusInput" name="jobStatus" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+
+                        <!-- 2. เลขที่หนังสือส่งงานของบริษัท -->
+<div class="form-group">
+    <label for="submissionLetterNo">เลขที่หนังสือส่งงานของบริษัท</label>
+    <input type="text" id="submissionLetterNo" name="submissionLetterNo" class="form-control" placeholder="ระบุเลขที่หนังสือ...">
+</div>
+
+<div class="form-group">
+    <label for="submissionLetterDate">วันที่บนหนังสือบริษัท</label>
+    <input type="text" id="submissionLetterDate" name="submissionLetterDate" class="form-control" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+</div>
+<!-- 3. วันที่บริษัทส่งงาน -->
+<div class="form-group">
+    <label for="submissionDate">วันที่บริษัทส่งงานจริง</label>
+    <input type="text" id="submissionDate" name="submissionDate" class="form-control" placeholder="คลิกเพื่อเลือกวันที่" readonly style="cursor: pointer; background-color: #fff;">
+</div>
+
+<!-- 4. บริษัทส่งงานงวดที่ -->
+<div class="form-group">
+    <label for="submissionInstallment">บริษัทส่งงานงวดที่</label>
+    <input type="number" id="submissionInstallment" name="submissionInstallment" class="form-control" min="1" step="1" value="1" placeholder="ระบุเลขงวดงาน (เช่น 1, 2, 3...)">
+</div>
+                        
+                        <div class="form-group">
+                            <label>รายละเอียดหากมีการซ่อมแซม/ส่งพัสดุ</label>
+                            <input type="text" id="jobDetailInput" name="jobDetail" placeholder="คลิกเพื่อเลือก หรือระบุรายละเอียด" readonly class="popup-input save-cache">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>รายละเอียดงานที่ดำเนินการครั้งนี้</label>
+                            <input type="text" name="jobDetails" id="jobDetails" placeholder="กรอกรายละเอียดงาน" class="save-cache">
+                        </div>
+
+                        <div class="form-group">
+                            <label>ความจำเป็นในการนำเข้าที่ประชุมฯ</label>
+                            <input type="text" id="meetingRequirementInput" name="meetingRequirement" placeholder="คลิกเพื่อเลือก" readonly class="popup-input save-cache">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>หมายเหตุ</label>
+                            <input type="text" name="remark" id="remark" placeholder="กรอกหมายเหตุ (ถ้ามี)" class="save-cache">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section"><h3>รูปหลักฐานการควบคุมงาน</h3><label for="form8Evidence">แนบรูปที่ใช้ประกอบการควบคุมงาน</label><input id="form8Evidence" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>ไม่บังคับ · สูงสุด 6 รูป รูปละไม่เกิน 1 MB</small><p id="form8PhotoStatus" role="status"></p><div id="form8PhotoList" class="form8-photo-list"></div></div>
+                <button type="submit" class="primary-btn submit-btn" disabled>ทดสอบล็อกอินเท่านั้น (ไม่เปิดบันทึก)</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- POPUP (Modal) สำหรับเลือกหมวดหมู่งาน 13 หมวด -->
+    <div id="categoryModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกหมวดหมู่งาน</h3>
+                <span class="modal-close" id="closeCategoryModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list" id="categoryList">
+                    <li data-value="1. งานบริหารจัดการระบบมาตรฐานและองค์กร">1. งานบริหารจัดการระบบมาตรฐานและองค์กร</li>
+                    <li data-value="2. งานบริหารจัดการพื้นที่ ภูมิทัศน์ และพิธีการ">2. งานบริหารจัดการพื้นที่ ภูมิทัศน์ และพิธีการ</li>
+                    <li data-value="3. งานบริหารจัดการระบบขนส่งและจราจร">3. งานบริหารจัดการระบบขนส่งและจราจร</li>
+                    <li data-value="4. งานบริหารจัดการออกแบบและควบคุมงานก่อสร้าง">4. งานบริหารจัดการออกแบบและควบคุมงานก่อสร้าง</li>
+                    <li data-value="5. งานบริหารจัดการสุขอนามัยและสภาพแวดล้อม">5. งานบริหารจัดการสุขอนามัยและสภาพแวดล้อม</li>
+                    <li data-value="6. งานบริหารจัดการขยะและของเสีย">6. งานบริหารจัดการขยะและของเสีย</li>
+                    <li data-value="7. งานบริหารจัดการระบบน้ำและสุขาภิบาล">7. งานบริหารจัดการระบบน้ำและสุขาภิบาล</li>
+                    <li data-value="8. งานบริหารจัดการระบบไฟฟ้าและพลังงาน">8. งานบริหารจัดการระบบไฟฟ้าและพลังงาน</li>
+                    <li data-value="9. งานบริหารจัดการระบบปรับอากาศ">9. งานบริหารจัดการระบบปรับอากาศ</li>
+                    <li data-value="10. งานบริหารจัดการระบบความปลอดภัยและป้องกันเหตุ">10. งานบริหารจัดการระบบความปลอดภัยและป้องกันเหตุ</li>
+                    <li data-value="11. งานบริหารจัดการระบบแก๊สและท่อดูดควัน">11. งานบริหารจัดการระบบแก๊สและท่อดูดควัน</li>
+                    <li data-value="12. งานบริหารจัดการระบบลิฟต์และรถกระเช้าไฟฟ้า">12. งานบริหารจัดการระบบลิฟต์และรถกระเช้าไฟฟ้า</li>
+                    <li data-value="13. งานบริหารจัดการโสตทัศนูปกรณ์และวิศวกรรมเวที">13. งานบริหารจัดการโสตทัศนูปกรณ์และวิศวกรรมเวที</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- รวบรวม POPUP ทั้งหมดของหมวดความปลอดภัยและสิ่งแวดล้อม -->
+    <!-- ========================================== -->
+    <div id="modal_generic" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal_generic_title">เลือกข้อมูล</h3>
+                <span class="modal-close" id="close_modal_generic">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list" id="list_generic"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP PPE (เลือกหลายรายการ) -->
+    <div id="modal_ppe" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกอุปกรณ์ป้องกัน (PPE)</h3>
+                <span class="modal-close" id="close_modal_ppe">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list multi-select-list" id="list_ppe">
+                    <li><label><input type="checkbox" value="เข็มขัดนิรภัย / ชุดป้องกันการตก"> เข็มขัดนิรภัย / ชุดป้องกันการตก</label></li>
+                    <li><label><input type="checkbox" value="ชุดป้องกันสารเคมี"> ชุดป้องกันสารเคมี</label></li>
+                    <li><label><input type="checkbox" value="ถุงมือหนัง"> ถุงมือหนัง</label></li>
+                    <li><label><input type="checkbox" value="ถุงมือกันสารเคมี"> ถุงมือกันสารเคมี</label></li>
+                    <li><label><input type="checkbox" value="ถุงมือกันบาด"> ถุงมือกันบาด</label></li>
+                    <li><label><input type="checkbox" value="ถุงมือผ้า"> ถุงมือผ้า</label></li>
+                    <li><label><input type="checkbox" value="ถุงมือยาง"> ถุงมือยาง</label></li>
+                    <li><label><input type="checkbox" value="รองเท้านิรภัย"> รองเท้านิรภัย</label></li>
+                    <li><label><input type="checkbox" value="แว่นตานิรภัย / Face Shield"> แว่นตานิรภัย / Face Shield</label></li>
+                    <li><label><input type="checkbox" value="เสื้อสะท้อนแสง (High Visibility Vest)"> เสื้อสะท้อนแสง (High Visibility Vest)</label></li>
+                    <li><label><input type="checkbox" value="หน้ากาก N95"> หน้ากาก N95</label></li>
+                    <li><label><input type="checkbox" value="หน้ากากกันฝุ่น"> หน้ากากกันฝุ่น</label></li>
+                    <li><label><input type="checkbox" value="หน้ากากกรองสารเคมีแบบมีตลับกรอง"> หน้ากากกรองสารเคมีแบบมีตลับกรอง</label></li>
+                    <li><label><input type="checkbox" value="หมวกนิรภัย"> หมวกนิรภัย</label></li>
+                    <li><label><input type="checkbox" value="อุปกรณ์ป้องกันเสียง (Earplugs / Earmuffs)"> อุปกรณ์ป้องกันเสียง (Earplugs / Earmuffs)</label></li>
+                    <li><label style="color:#dc3545; font-weight:bold;"><input type="checkbox" value="custom"> อื่นๆ (โปรดระบุ)</label></li>
+                </ul>
+                <button type="button" class="primary-btn" id="btn_confirm_ppe" style="margin-top: 15px;">ยืนยันการเลือก</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP สารเคมี (เลือกหลายรายการ) -->
+    <div id="modal_sds" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกสารเคมีที่ใช้</h3>
+                <span class="modal-close" id="close_modal_sds">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list multi-select-list" id="list_sds">
+                    <li><label><input type="checkbox" value="น้ำยาล้างห้องน้ำ / น้ำยาล้างสุขภัณฑ์"> น้ำยาล้างห้องน้ำ / น้ำยาล้างสุขภัณฑ์</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาถูพื้น / น้ำยาทำความสะอาดอเนกประสงค์"> น้ำยาถูพื้น / น้ำยาทำความสะอาดอเนกประสงค์</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาเช็ดกระจก"> น้ำยาเช็ดกระจก</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาฆ่าเชื้อ"> น้ำยาฆ่าเชื้อ</label></li>
+                    <li><label><input type="checkbox" value="น้ำมันหล่อลื่น / จาระบี"> น้ำมันหล่อลื่น / จาระบี</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาล้างคอยล์แอร์ / สารทำความเย็น"> น้ำยาล้างคอยล์แอร์ / สารทำความเย็น</label></li>
+                    <li><label><input type="checkbox" value="สารเคมีเติมระบบ Cooling Tower"> สารเคมีเติมระบบ Cooling Tower</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาล้างสนิม / ล้างตะกรัน"> น้ำยาล้างสนิม / ล้างตะกรัน</label></li>
+                    <li><label><input type="checkbox" value="ก๊าซออกซิเจน / ก๊าซอาร์กอน (สำหรับงานเชื่อม)"> ก๊าซออกซิเจน / ก๊าซอาร์กอน (สำหรับงานเชื่อม)</label></li>
+                    <li><label><input type="checkbox" value="สีน้ำ / สีน้ำมัน"> สีน้ำ / สีน้ำมัน</label></li>
+                    <li><label><input type="checkbox" value="ทินเนอร์"> ทินเนอร์</label></li>
+                    <li><label><input type="checkbox" value="น้ำยาผสมคอนกรีต"> น้ำยาผสมคอนกรีต</label></li>
+                    <li><label><input type="checkbox" value="กาวอุตสาหกรรม / ซิลิโคน"> กาวอุตสาหกรรม / ซิลิโคน</label></li>
+                    <li><label><input type="checkbox" value="สารกำจัดวัชพืช"> สารกำจัดวัชพืช</label></li>
+                    <li><label><input type="checkbox" value="สารกำจัดแมลง / น้ำยาฉีดพ่นยุง"> สารกำจัดแมลง / น้ำยาฉีดพ่นยุง</label></li>
+                    <li><label><input type="checkbox" value="ปุ๋ยเคมี"> ปุ๋ยเคมี</label></li>
+                    <li><label><input type="checkbox" value="ถังดับเพลิง"> ถังดับเพลิง</label></li>
+                    <li><label><input type="checkbox" value="ไม่เกี่ยวข้องกับสารเคมี"> ไม่เกี่ยวข้องกับสารเคมี</label></li>
+                    <li><label style="color:#dc3545; font-weight:bold;"><input type="checkbox" value="custom"> อื่นๆ (โปรดระบุ)</label></li>
+                </ul>
+                <button type="button" class="primary-btn" id="btn_confirm_sds" style="margin-top: 15px;">ยืนยันการเลือก</button>
+            </div>
+        </div>
+    </div>
+    
+<!-- POPUP (Modal) สำหรับเลือก P/WI (แสดงเฉพาะเมื่อเลือกหมวด 1) -->
+    <div id="pwiModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกรหัสระเบียบปฏิบัติ (P/WI)</h3>
+                <span class="modal-close" id="closePwiModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list" id="pwiList">
+                    <li data-value="OPPE-01-M-01 คู่มือระบบการจัดการสิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย">OPPE-01-M-01 คู่มือระบบการจัดการสิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย</li>
+                    <li data-value="OPPE-01-P-01 การประเมินประเด็นสิ่งแวดล้อมและความเสี่ยง">OPPE-01-P-01 การประเมินประเด็นสิ่งแวดล้อมและความเสี่ยง</li>
+                    <li data-value="OPPE-01-P-02 การจัดการกฎหมายและความสอดคล้อง">OPPE-01-P-02 การจัดการกฎหมายและความสอดคล้อง</li>
+                    <li data-value="OPPE-01-P-03 การจัดการวัตถุประสงค์และแผนงาน">OPPE-01-P-03 การจัดการวัตถุประสงค์และแผนงาน</li>
+                    <li data-value="OPPE-01-P-04 การจัดการความสามารถและความตระหนัก">OPPE-01-P-04 การจัดการความสามารถและความตระหนัก</li>
+                    <li data-value="OPPE-01-P-05 การสื่อสารและการมีส่วนร่วม">OPPE-01-P-05 การสื่อสารและการมีส่วนร่วม</li>
+                    <li data-value="OPPE-01-P-06 การควบคุมข้อมูลสารสนเทศ">OPPE-01-P-06 การควบคุมข้อมูลสารสนเทศ</li>
+                    <li data-value="OPPE-01-P-07 การจัดการความเปลี่ยนแปลง">OPPE-01-P-07 การจัดการความเปลี่ยนแปลง</li>
+                    <li data-value="OPPE-01-P-08 การจัดซื้อจัดจ้างและการควบคุมควบคุมผู้รับเหมา">OPPE-01-P-08 การจัดซื้อจัดจ้างและการควบคุมควบคุมผู้รับเหมา</li>
+                    <li data-value="OPPE-01-P-09 การจัดการพลังงานและทรัพยากร">OPPE-01-P-09 การจัดการพลังงานและทรัพยากร</li>
+                    <li data-value="OPPE-01-P-10 การเฝ้าระวังและวัดผลคุณภาพ ระบบการจัดการสิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย">OPPE-01-P-10 การเฝ้าระวังและวัดผลคุณภาพ ระบบการจัดการสิ่งแวดล้อม อาชีวอนามัย และความปลอดภัย</li>
+                    <li data-value="OPPE-01-P-11 การรายงานและสอบสวนอุบัติการณ์">OPPE-01-P-11 การรายงานและสอบสวนอุบัติการณ์</li>
+                    <li data-value="OPPE-01-P-12 การเตรียมพร้อมและตอบโต้ภาวะฉุกเฉิน">OPPE-01-P-12 การเตรียมพร้อมและตอบโต้ภาวะฉุกเฉิน</li>
+                    <li data-value="OPPE-01-P-13 การเฝ้าระวังสุขภาพพนักงาน">OPPE-01-P-13 การเฝ้าระวังสุขภาพพนักงาน</li>
+                    <li data-value="OPPE-01-P-14 การตรวจประเมินภายใน">OPPE-01-P-14 การตรวจประเมินภายใน</li>
+                    <li data-value="OPPE-01-P-15 การทบทวนโดยฝ่ายบริหาร">OPPE-01-P-15 การทบทวนโดยฝ่ายบริหาร</li>
+                    <li data-value="OPPE-01-P-16 การจัดการสิ่งที่ไม่เป็นไปตามข้อกำหนด">OPPE-01-P-16 การจัดการสิ่งที่ไม่เป็นไปตามข้อกำหนด</li>
+                    <li data-value="custom" style="font-weight: 600; color: #dc3545;">ไม่อยู่ในรายการ (ระบุ P/WI เอง)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- POPUP (Modal) สำหรับเลือกวันที่ (เพิ่ม Dropdown เดือน/ปี + ล็อกขนาด) -->
+    <div id="dateModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 380px;">
+            <div class="modal-header">
+                <h3 id="dateModalTitle">เลือกวันที่</h3>
+                <span class="modal-close" id="closeDateModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="calendar-wrapper">
+                    <div class="calendar-header">
+                        <button type="button" id="prevMonthBtn" class="cal-nav-btn">&lt;</button>
+                        
+                        <!-- Dropdown เลือกเดือน และ เลือกปี พ.ศ. -->
+                        <div class="cal-select-group">
+                            <select id="calMonthSelect" class="cal-select"></select>
+                            <select id="calYearSelect" class="cal-select"></select>
+                        </div>
+
+                        <button type="button" id="nextMonthBtn" class="cal-nav-btn">&gt;</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-days"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP (Modal) สำหรับเลือกประเภทความเป็นอันตรายที่มักจะพบ -->
+    <div id="hazardModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกประเภทความเป็นอันตรายที่มักจะพบ</h3>
+                <span class="modal-close" id="closeHazardModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list" id="hazardList">
+                    <li data-value="สารกัดกร่อน">สารกัดกร่อน</li>
+                    <li data-value="สารกัดกร่อน / อันตรายต่อสิ่งแวดล้อมทางน้ำ">สารกัดกร่อน / อันตรายต่อสิ่งแวดล้อมทางน้ำ</li>
+                    <li data-value="วัตถุไวไฟ (ถ้ามีส่วนผสมของแอลกอฮอล์) / สารกัดกร่อน">วัตถุไวไฟ (ถ้ามีส่วนผสมของแอลกอฮอล์) / สารกัดกร่อน</li>
+                    <li data-value="อันตรายต่อสิ่งแวดล้อมทางน้ำ / วัตถุไวไฟ">อันตรายต่อสิ่งแวดล้อมทางน้ำ / วัตถุไวไฟ</li>
+                    <li data-value="สารกัดกร่อน (ล้างคอยล์) / ก๊าซภายใต้ความดัน (สารทำความเย็น)">สารกัดกร่อน (ล้างคอยล์) / ก๊าซภายใต้ความดัน (สารทำความเย็น)</li>
+                    <li data-value="ก๊าซภายใต้ความดัน">ก๊าซภายใต้ความดัน</li>
+                    <li data-value="วัตถุไวไฟ (โดยเฉพาะสีน้ำมัน) / อันตรายต่อสิ่งแวดล้อมทางน้ำ">วัตถุไวไฟ (โดยเฉพาะสีน้ำมัน) / อันตรายต่อสิ่งแวดล้อมทางน้ำ</li>
+                    <li data-value="วัตถุไวไฟ / อันตรายต่อสุขภาพ">วัตถุไวไฟ / อันตรายต่อสุขภาพ</li>
+                    <li data-value="สารกัดกร่อน / อันตรายต่อสุขภาพ">สารกัดกร่อน / อันตรายต่อสุขภาพ</li>
+                    <li data-value="สารพิษเฉียบพลัน / อันตรายต่อสิ่งแวดล้อมทางน้ำ">สารพิษเฉียบพลัน / อันตรายต่อสิ่งแวดล้อมทางน้ำ</li>
+                    <li data-value="อันตรายต่อสิ่งแวดล้อมทางน้ำ / อันตรายต่อสุขภาพ">อันตรายต่อสิ่งแวดล้อมทางน้ำ / อันตรายต่อสุขภาพ</li>
+                    <li data-value="custom" style="font-weight: 600; color: #dc3545;">ไม่อยู่ในรายการ (ระบุเอง)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP (Modal) สำหรับระดับของผลกระทบ -->
+<div id="impactLevelModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>เลือกระดับของผลกระทบ</h3>
+            <span class="modal-close" id="closeImpactLevelModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <ul class="category-list" id="impactLevelList">
+                <li data-value="ไม่เข้าข่ายเกณฑ์ MOC (MOC Not Required) ตรวจสอบแล้วเป็นเพียงการซ่อมบำรุงปกติ หรือใช้สเปกเดิม">ไม่เข้าข่ายเกณฑ์ MOC (MOC Not Required) ตรวจสอบแล้วเป็นเพียงการซ่อมบำรุงปกติ หรือใช้สเปกเดิม</li>
+                <li data-value="ไม่มีผลกระทบ (None) ไม่ส่งผลใดๆ ต่อความปลอดภัยและสิ่งแวดล้อม">ไม่มีผลกระทบ (None) ไม่ส่งผลใดๆ ต่อความปลอดภัยและสิ่งแวดล้อม</li>
+                <li data-value="ระดับต่ำ (Low) อาจเกิดผลกระทบเพียงเล็กน้อย สามารถควบคุมได้ด้วยวิธีปฏิบัติปกติ">ระดับต่ำ (Low) อาจเกิดผลกระทบเพียงเล็กน้อย สามารถควบคุมได้ด้วยวิธีปฏิบัติปกติ</li>
+                <li data-value="ระดับปานกลาง (Medium) มีโอกาสเกิดอันตรายหรือมลพิษ จำเป็นต้องมีมาตรการจัดการเพิ่มเติม">ระดับปานกลาง (Medium) มีโอกาสเกิดอันตรายหรือมลพิษ จำเป็นต้องมีมาตรการจัดการเพิ่มเติม</li>
+                <li data-value="ระดับสูง (High) เสี่ยงต่ออันตรายร้ายแรงหรือมลพิษรุนแรง ต้องควบคุมอย่างเข้มงวดก่อนดำเนินการ">ระดับสูง (High) เสี่ยงต่ออันตรายร้ายแรงหรือมลพิษรุนแรง ต้องควบคุมอย่างเข้มงวดก่อนดำเนินการ</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP (Modal) สำหรับสถานะการทบทวนการประเมิน -->
+<div id="reviewStatusModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>เลือกสถานะการทบทวนการประเมิน</h3>
+            <span class="modal-close" id="closeReviewStatusModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <ul class="category-list" id="reviewStatusList">
+                <li data-value="ไม่ต้องทบทวนประเมินความเสี่ยงใหม่ การประเมินความเสี่ยงเดิมครอบคลุมการเปลี่ยนแปลงนี้แล้ว">ไม่ต้องทบทวนประเมินความเสี่ยงใหม่ การประเมินความเสี่ยงเดิมครอบคลุมการเปลี่ยนแปลงนี้แล้ว</li>
+                <li data-value="ต้องดำเนินการทบทวน/ประเมินความเสี่ยงใหม่ มีปัจจัยเสี่ยงใหม่ ต้องจัดทำแบบประเมินความเสี่ยง หรือประเด็นสิ่งแวดล้อมใหม่">ต้องดำเนินการทบทวน/ประเมินความเสี่ยงใหม่ มีปัจจัยเสี่ยงใหม่ ต้องจัดทำแบบประเมินความเสี่ยง หรือประเด็นสิ่งแวดล้อมใหม่</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- 4. POPUP (Modal) สำหรับความจำเป็นในการนำเข้าที่ประชุมฯ -->
+<div id="meetingRequiredModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>เลือกความจำเป็นในการนำเข้าที่ประชุมฯ</h3>
+            <span class="modal-close" id="closeMeetingRequiredModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <ul class="category-list" id="meetingRequiredList">
+                <li data-value="จำเป็น">จำเป็น</li>
+                <li data-value="ไม่จำเป็น">ไม่จำเป็น</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP (Modal) สำหรับเลือกเรื่องที่ดำเนินการ -->
+<div id="subjectModal" class="modal-overlay">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>เลือกเรื่องที่ดำเนินการ</h3>
+            <span class="modal-close" id="closeSubjectModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <ul class="category-list" id="subjectList">
+                <!-- รายการเรื่องจะถูกดึงมาแสดงอัตโนมัติใน script.js -->
+                <li data-value="custom" style="font-weight: 600; color: #dc3545;">ไม่อยู่ในรายการ (ระบุเรื่องเอง)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<!-- POPUP (Modal) สำหรับเลือกสถานที่ดำเนินการ -->
+    <div id="locationModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>เลือกสถานที่ดำเนินการ</h3>
+                <span class="modal-close" id="closeLocationModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <ul class="category-list" id="locationList">
+                    <li data-value="สถานีไฟฟ้าย่อย">สถานีไฟฟ้าย่อย</li>
+                    <li data-value="ห้องปฏิบัติงานจราจร">ห้องปฏิบัติงานจราจร</li>
+                    <li data-value="อาคารบำบัดน้ำเสีย">อาคารบำบัดน้ำเสีย</li>
+                    <li data-value="อาคารเพาะชำ">อาคารเพาะชำ</li>
+                    <li data-value="อาคารศาลายา">อาคารศาลายา</li>
+                    <li data-value="อาคารอนุรักษ์">อาคารอนุรักษ์</li>
+                    <li data-value="MLC (ศูนย์การเรียนรู้มหิดล)">MLC (ศูนย์การเรียนรู้มหิดล)</li>
+                    <li data-value="PMH (มหิดลสิทธาคาร)">PMH (มหิดลสิทธาคาร)</li>
+                    <li data-value="SVD (สิริวิทยา)">SVD (สิริวิทยา)</li>
+                    <li data-value="อาคาร/พื้นที่กำกับกองกายภาพและสิ่งแวดล้อมฯ">อาคาร/พื้นที่กำกับกองกายภาพและสิ่งแวดล้อมฯ</li>
+                    <!-- เมื่อกดข้อนี้ จะยอมให้ผู้ใช้พิมพ์เองได้ -->
+                    <li data-value="custom" style="font-weight: 600; color: #dc3545;">พื้นที่ไม่อยู่ในรายการ (ระบุสถานที่เอง)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- POPUP ยืนยันการส่งข้อมูลสำเร็จ (เด้งกลางจอ) -->
+    <div id="successSubmitModal" class="modal-overlay" style="display: none; z-index: 9999;">
+        <div class="modal-content" style="text-align: center; padding: 40px 20px; max-width: 400px;">
+            <div style="font-size: 70px; color: #28a745; margin-bottom: 10px; line-height: 1;">&#10004;</div>
+            <h2 style="color: #333; margin-bottom: 10px; font-size: 24px;">ส่งข้อมูลเรียบร้อย!</h2>
+            <p style="color: #666; margin-bottom: 25px;">ระบบรับทราบและกำลังส่งข้อมูลเข้าชีทในเบื้องหลัง</p>
+            <button type="button" class="primary-btn" onclick="closeAndResetForm()" style="width: 100%;">ตกลง</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script src="auth-mahidol.js" defer></script>
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    // เลือกช่องที่ต้องการบันทึกแคชทั้งหมด (ส่วนที่ 3, 4, 5 ที่ใส่ class save-cache ไว้)
+    const cachedInputs = document.querySelectorAll('.save-cache');
+
+    // 1. ตอนโหลดหน้าเว็บ ให้ดึงข้อมูลจาก Local Storage มาใส่ในช่องทันที
+    cachedInputs.forEach(input => {
+        const key = "form_global_cache_" + (input.id || input.name);
+        const savedValue = form8TestCache.getItem(key);
+        
+        if (savedValue !== null && savedValue !== "") {
+            if (input.type === 'checkbox' || input.type === 'radio') {
+                input.checked = (savedValue === 'true');
+            } else {
+                input.value = savedValue;
+            }
+        }
+    });
+
+    // 2. ตรวจจับและบันทึกค่าลง Local Storage ตลอดเวลา (ทุกๆ 0.5 วินาที)
+    // การใช้ setInterval จะแก้ปัญหาที่เลือกจาก Popup (Modal) แล้ว Event แบบปกติ (onChange) ไม่ทำงาน
+    setInterval(() => {
+        cachedInputs.forEach(input => {
+            const key = "form_global_cache_" + (input.id || input.name);
+            if (input.type === 'checkbox' || input.type === 'radio') {
+                form8TestCache.setItem(key, input.checked);
+            } else {
+                form8TestCache.setItem(key, input.value);
+            }
+        });
+    }, 500);
+});
+    
+    // ฟังก์ชันเปิด Popup ส่งสำเร็จ (เรียกใช้จาก script.js ได้เลย)
+    window.showSuccessModal = function() {
+        document.getElementById('successSubmitModal').style.display = 'flex';
+    };
+
+    // ปิด Popup แล้วล้างแคชฟอร์ม
+    window.closeAndResetForm = function() {
+        document.getElementById('successSubmitModal').style.display = 'none';
+        
+        // ล้างข้อมูลที่แคชไว้ทั้งหมด เพื่อให้พร้อมกรอกงานใหม่
+        const cachedInputs = document.querySelectorAll('.save-cache');
+        cachedInputs.forEach(input => {
+            const key = "form_global_cache_" + (input.id || input.name);
+            form8TestCache.removeItem(key);
+        });
+        
+        // รีเฟรชหน้าต่าง
+        window.location.reload();
+    };
+    </script>
+
+    <!-- POPUP (Modal) สำหรับเลือก/กรอกชื่อผู้ควบคุมงาน -->
+<div id="supervisorsModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3>รายชื่อผู้ควบคุมงาน</h3>
+            <span class="modal-close" id="closeSupervisorsModal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div id="supervisorsInputsList" style="display: flex; flex-direction: column; gap: 10px;">
+                <!-- JavaScript จะสร้างช่อง Input 8 ช่องที่นี่ -->
+            </div>
+            <div style="margin-top: 20px;">
+                <button type="button" class="primary-btn" id="btnConfirmSupervisors" style="width: 100%;">บันทึก</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    
+</body>
+</html>
