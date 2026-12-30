@@ -10,6 +10,12 @@ const adapter = "<script>\n(()=>{\n const get = id => document.getElementById(id
 
 function render(baseForm, adapter){
  const origin8='https://oppemu.github.io/OPPE-01-F-08-01-Procurement-and-Subcontractor-Control/';
+ // Normalize the production launcher back to the original login markup.
+ // This guarantees the test never navigates to the production web app.
+ baseForm=baseForm.replace(/onclick="window\.location\.assign\('https:\/\/script\.google\.com\/a\/macros\/mahidol\.ac\.th\/s\/[A-Za-z0-9_-]+\/exec\?mode=form8'\)">เข้าสู่ระบบ/g,
+   'onclick="checkEmailAndProceed()">ดึงข้อมูลและดำเนินการต่อ')
+   .replace('ใช้บัญชีมหิดลเพื่อเติมข้อมูลอัตโนมัติ','กรุณากรอก E-Mail ของท่านเพื่อดึงข้อมูลอัตโนมัติ')
+   .replace('autocomplete="email" hidden style="display:none"','autocomplete="email"');
  const replacements=[
  ['กรุณากรอก E-Mail ของท่านเพื่อดึงข้อมูลอัตโนมัติ','ใช้บัญชีมหิดลเพื่อเติมข้อมูลอัตโนมัติ'],
  ['autocomplete="email"','autocomplete="email" style="display:none"'],
