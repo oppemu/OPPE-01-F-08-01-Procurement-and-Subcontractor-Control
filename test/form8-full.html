@@ -5,16 +5,16 @@
 <style>
 :root{color-scheme:light;--navy:#163567;--ink:#17344c;--line:#bdcee2;--muted:#4d6277}*{box-sizing:border-box}body{margin:0;background:#eef3fa;color:var(--ink);font:16px system-ui}main{max-width:840px;margin:24px auto;padding:clamp(14px,3vw,28px);background:white;border:1px solid var(--line);border-top:4px solid #d2a63b;border-radius:14px}.tag{display:inline-block;background:#fff0c7;color:#614700;border-radius:16px;padding:4px 9px;font-size:.86rem}h1{font-size:1.5rem;margin:.5rem 0}h2{font-size:1.15rem}p,small{line-height:1.55}small,.legend{color:var(--muted)}section{padding:8px 0 20px;border-top:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}label{display:grid;align-content:start;gap:4px;font-weight:700;min-width:0}small{font-weight:400}.star{color:#b42318;font-weight:800}input,select,button{font:inherit;margin:0}input,select{width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;min-height:42px}select:disabled{color:var(--ink);background:#edf3fb;opacity:1}button{border:0;border-radius:9px;padding:10px 15px;color:white;background:var(--navy);cursor:pointer}button:hover{background:#235193}output{display:block;margin:10px 0;color:var(--navy);font-weight:650}.nowrap{white-space:nowrap}
 .ev-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:10px}.ev-grid li{min-width:0;background:#f2f7ff;border:1px solid var(--line);border-radius:9px;padding:8px;display:grid;gap:6px}.ev-grid img{width:100%;aspect-ratio:4/3;object-fit:contain;background:white;border-radius:6px}.ev-grid span{overflow-wrap:anywhere;font-size:.86rem}.ev-grid button{width:100%;background:white;color:var(--navy);border:1px solid var(--line);padding:5px}.ev-grid button:hover{background:#dae9ff}.ev-file{max-width:475px}button:disabled,input:disabled{opacity:.55;cursor:wait}
-textarea{width:100%;border:1px solid var(--line);border-radius:8px;font:inherit;padding:8px;color:var(--ink);resize:vertical}fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:10px;min-inline-size:0}legend{font-weight:700}.full8-supervisor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:8px;margin-bottom:8px;align-items:end}button.secondary{background:#edf4ff;color:#163567;border:1px solid var(--line)}button.secondary:hover{background:#dce9f9}.full8-actions{display:flex;flex-wrap:wrap;gap:8px}output:focus{outline:none}.full8-result{border:1px solid var(--line);background:#f2f7ff;border-radius:10px;padding:10px 14px;margin-top:12px}.full8-result dt{font-weight:700}.full8-result dd{margin:0 0 6px;overflow-wrap:anywhere}.full8-result img{max-width:min(140px,100%);margin:5px;border-radius:5px}.profile-fields{max-width:100%}[hidden]{display:none!important}</style></head><body><main>
+textarea{width:100%;border:1px solid var(--line);border-radius:8px;font:inherit;padding:8px;color:var(--ink);resize:vertical}fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:10px;min-inline-size:0}legend{font-weight:700}.full8-supervisor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:8px;margin-bottom:8px;align-items:end}button.secondary{background:#edf4ff;color:#163567;border:1px solid var(--line)}button.secondary:hover{background:#dce9f9}.full8-actions{display:flex;flex-wrap:wrap;gap:8px}output:focus{outline:none}.full8-result{border:1px solid var(--line);background:#f2f7ff;border-radius:10px;padding:10px 14px;margin-top:12px}.full8-result dt{font-weight:700}.full8-result dd{margin:0 0 6px;overflow-wrap:anywhere}.full8-result img{max-width:min(140px,100%);margin:5px;border-radius:5px}.profile-fields{max-width:100%}[hidden]{display:none!important}.inline8{display:flex;align-items:center;gap:8px;font-weight:400}.inline8 input{width:auto;min-height:0;accent-color:var(--navy)}</style></head><body><main>
 <span class="tag">หน้าทดสอบ · ไม่บันทึกลงชีต</span><h1>ฟอร์มจ้างเหมา OPPE-01-F-08-01</h1>
 <p class="legend"><span class="star">*</span> หมายถึงช่องที่ต้องกรอกก่อนส่ง ถ้าไม่มีเอกสาร ให้ใส่ขีดกลาง <span class="nowrap">(-)</span> เฉพาะช่องที่ระบุว่าใส่ได้</p>
 <section id="full8Login"><h2>เข้าสู่ระบบ</h2><p class="legend">จำลองการเติมชื่อ ตำแหน่ง และหน่วยงานจากบัญชีผู้กรอก ข้อมูลไม่ออกจากหน้าเว็บนี้</p><button id="full8Enter" type="button" aria-describedby="full8LoginStatus">เข้าสู่ระบบ (บัญชีทดสอบ)</button><output id="full8LoginStatus" aria-live="polite"></output></section><form id="form8Preview" onsubmit="return false" hidden><section><h2>1. ข้อมูลผู้กรอกแบบฟอร์ม</h2><p class="legend">ชื่อ ตำแหน่ง และหน่วยงานจะเติมจากบัญชีผู้กรอก หน้าทดสอบนี้ไม่ส่งรายงานเข้าชีต</p><div class="grid"><label><span>ชื่อผู้กรอก <span class="star" aria-hidden="true">*</span></span><input type="text" id="recorderName" name="recorderName" required  readonly></label><label><span>ตำแหน่ง <span class="star" aria-hidden="true">*</span></span><input type="text" id="position" name="position" required  readonly></label><label><span>หน่วยงาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="department" name="department" required  readonly></label><label><span>วันที่บันทึก <span class="star" aria-hidden="true">*</span></span><input type="date" id="entryDate" name="entryDate" required  ></label></div></section>
 <section><h2>2. รายละเอียดงาน สัญญา และใบสั่ง</h2>
 <div class="grid"><label><span>ปีงบประมาณของสัญญา <span class="star" aria-hidden="true">*</span></span><select id="budgetYear" name="budgetYear" required  ><option value="">เลือก</option><option>2568</option><option>2569</option><option>2570</option><option>2571</option></select></label><label><span>สถานที่ดำเนินการ <span class="star" aria-hidden="true">*</span></span><input type="text" id="location" name="location" required aria-describedby="locationHelp" ><small id="locationHelp">กรอกชื่อพื้นที่หรืออาคารที่ไปควบคุมงาน</small></label><label><span>หมวดหมู่งาน <span class="star" aria-hidden="true">*</span></span><select id="category" name="category" required  ><option value="">เลือก</option><option>งานภูมิทัศน์และสิ่งแวดล้อม</option><option>สาธารณูปโภคและระบบอาคาร</option><option>จราจรและความปลอดภัย</option><option>บริหารพื้นที่และบริการ</option><option>อื่น ๆ</option></select></label><label><span>รหัสระเบียบปฏิบัติ (P/WI) <span class="star" aria-hidden="true">*</span></span><input type="text" id="pwiCode" name="pwiCode" required aria-describedby="pwiCodeHelp" ><small id="pwiCodeHelp">ระบุรหัสที่ใช้กับงานนี้</small></label><label><span>เรื่องที่ดำเนินการ <span class="star" aria-hidden="true">*</span></span><input type="text" id="subject" name="subject" required aria-describedby="subjectHelp" ><small id="subjectHelp">ใช้ชื่อเรื่องหรือชื่องานจริงตามเอกสาร</small></label><label><span>ชื่อบริษัทผู้รับจ้าง <span class="star" aria-hidden="true">*</span></span><input type="text" id="companyName" name="companyName" required  ></label>
 <label><span>เลขที่ใบสั่ง (PO) <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderNumber" name="purchaseOrderNumber" required aria-describedby="purchaseOrderNumberHelp"><small id="purchaseOrderNumberHelp">ดูช่องเลขที่ใบสั่งบนใบ PO หรือใส่ - ถ้าไม่มี</small></label>
-<label><span>วันที่ใบสั่ง <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderDate" name="purchaseOrderDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="purchaseOrderDateHelp"><small id="purchaseOrderDateHelp">ดูวันที่ข้างเลขที่ใบสั่งบนใบ PO ไม่ใช่วันที่ประทับรับ</small></label>
+<label><span>วันที่ใบสั่ง <span class="star" aria-hidden="true">*</span></span><input type="date" id="purchaseOrderDate" name="purchaseOrderDate" required aria-describedby="purchaseOrderDateHelp"><small id="purchaseOrderDateHelp">ดูวันที่ข้างเลขที่ใบสั่งบนใบ PO ไม่ใช่วันที่ประทับรับ</small></label><label class="inline8"><input type="checkbox" id="purchaseOrderDateMissing" name="purchaseOrderDateMissing" value="yes">ไม่มีวันที่ของใบสั่ง (บันทึกเป็น -)</label>
 <label><span>เลขที่สัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractNumber" name="contractNumber" required aria-describedby="contractNumberHelp"><small id="contractNumberHelp">ดูช่องเลขที่สัญญา ไม่ใช่เลขที่ใบสั่ง หรือใส่ - ถ้าไม่มี</small></label>
-<label><span>วันที่ลงนามในสัญญา <span class="star" aria-hidden="true">*</span></span><input id="contractSigningDate" name="contractSigningDate" placeholder="วว/ดด/ปปปป หรือ -" required aria-describedby="contractSigningDateHelp"><small id="contractSigningDateHelp">ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง</small></label>
+<label><span>วันที่ลงนามในสัญญา <span class="star" aria-hidden="true">*</span></span><input type="date" id="contractSigningDate" name="contractSigningDate" required aria-describedby="contractSigningDateHelp"><small id="contractSigningDateHelp">ดูวันที่ลงนามบนสัญญา ไม่ใช่วันที่ใบสั่ง</small></label><label class="inline8"><input type="checkbox" id="contractSigningDateMissing" name="contractSigningDateMissing" value="yes">ไม่มีวันที่ลงนามในสัญญา (บันทึกเป็น -)</label>
 <label><span>มูลค่าสุทธิ (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="contractValue" name="contractValue" inputmode="decimal" required aria-describedby="contractValueHelp"><small id="contractValueHelp">ใช้ยอดมูลค่าสั่งซื้อ/จ้างสุทธิท้ายใบ PO</small></label>
 <label><span>มูลค่ารายงวด (รวม VAT) <span class="star" aria-hidden="true">*</span></span><input id="installmentAmount" name="installmentAmount" inputmode="decimal" required aria-describedby="installmentAmountHelp"><small id="installmentAmountHelp">กรอกยอดเฉพาะงวดนี้ ระบบไม่คำนวณจากยอดรวม หากไม่มีข้อมูลใส่ -</small></label>
 <label><span>วันที่เริ่มสัญญา <span class="star" aria-hidden="true">*</span></span><input type="date" id="contractStart" name="contractStart" required  ></label><label><span>วันที่สิ้นสุดสัญญา <span class="star" aria-hidden="true">*</span></span><input type="date" id="contractEnd" name="contractEnd" required  ></label><label><span>จำนวนครั้งทั้งหมดตามสัญญา <span class="star" aria-hidden="true">*</span></span><input type="number" id="contractVisits" name="contractVisits" required  min="1" step="1" max="10000"></label><label><span>เข้าดำเนินการครั้งที่ <span class="star" aria-hidden="true">*</span></span><input type="number" id="currentVisit" name="currentVisit" required  min="1" step="1" max="10000"></label><label><span>วันที่เข้าดำเนินการ <span class="star" aria-hidden="true">*</span></span><input type="date" id="workStart" name="workStart" required  ></label><label><span>วันที่ดำเนินการแล้วเสร็จ</span><input type="date" id="workEnd" name="workEnd"  aria-describedby="workEndHelp" ><small id="workEndHelp">ใส่วันที่เสร็จจริง ถ้ายังไม่เสร็จให้เว้นไว้</small></label><label><span>จำนวนคนตามสัญญา <span class="star" aria-hidden="true">*</span></span><input type="number" id="expectedWorkers" name="expectedWorkers" required  min="0" step="1"></label><label><span>จำนวนคนที่มาปฏิบัติงานจริง <span class="star" aria-hidden="true">*</span></span><input type="number" id="actualWorkers" name="actualWorkers" required  min="0" step="1"></label></div><fieldset><legend>ผู้เกี่ยวข้องตามเอกสาร</legend><div class="grid"><label><span>ประธานกรรมการตรวจรับ <span class="star" aria-hidden="true">*</span></span><input type="text" id="committeeChair" name="committeeChair" required  ></label><label><span>ตำแหน่งประธาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="committeeChairPosition" name="committeeChairPosition" required  ></label><label><span>หัวหน้าผู้ควบคุมงาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="chiefSupervisor" name="chiefSupervisor" required  ></label><label><span>ตำแหน่งหัวหน้าผู้ควบคุมงาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="chiefSupervisorPosition" name="chiefSupervisorPosition" required  ></label></div><div id="supervisorsGrid"></div><button id="addSupervisor" type="button">เพิ่มผู้ควบคุมงาน</button><small>ระบุชื่อและตำแหน่งตามหน้าที่จริง ไม่ใช้ชื่อผู้กรอกแทน</small></fieldset>
@@ -31,7 +31,7 @@ textarea{width:100%;border:1px solid var(--line);border-radius:8px;font:inherit;
 <section><h2>5. สถานะงานและหลักฐานส่งมอบ</h2><div class="grid"><label><span>สถานะงาน <span class="star" aria-hidden="true">*</span></span><select id="jobStatus" name="jobStatus" required  ><option value="">เลือก</option><option>ไม่แล้วเสร็จ</option><option>แล้วเสร็จ เป็นไปตามเงื่อนไขของสัญญา</option><option>มีรายงานการให้บริการ</option></select></label><label><span>รายละเอียดงานที่ทำครั้งนี้ <span class="star" aria-hidden="true">*</span></span><textarea id="jobDetails" name="jobDetails" required   rows="3"></textarea></label><label><span>รายละเอียดการซ่อมหรือส่งพัสดุ</span><input type="text" id="jobDetail" name="jobDetail"   ></label><label><span>ต้องนำเข้าที่ประชุมหรือไม่ <span class="star" aria-hidden="true">*</span></span><select id="meetingRequirement" name="meetingRequirement" required  ><option value="">เลือก</option><option>ไม่จำเป็น</option><option>จำเป็น</option></select></label><label><span>บริษัทส่งงานงวดที่</span><input type="number" id="submissionInstallment" name="submissionInstallment"   min="1" step="1"></label><label><span>วันที่บริษัทส่งงานจริง</span><input type="date" id="submissionDate" name="submissionDate"   ></label><label><span>เลขที่หนังสือส่งงาน</span><input type="text" id="submissionLetterNo" name="submissionLetterNo"  aria-describedby="submissionLetterNoHelp" ><small id="submissionLetterNoHelp">กรอกเมื่อมีหนังสือส่งงาน</small></label><label><span>วันที่บนหนังสือบริษัท</span><input type="date" id="submissionLetterDate" name="submissionLetterDate"   ></label><label><span>หมายเหตุ</span><textarea id="remark" name="remark"    rows="3"></textarea></label></div></section><section id="form8Evidence" aria-labelledby="form8EvidenceTitle"><h2 id="form8EvidenceTitle">รูปหลักฐานการควบคุมงาน</h2>
 <p class="legend" id="evidenceHelp">แนบรูปหน้างานของงวดนี้ เช่น จุดที่ตรวจหรือผลหลังดำเนินงาน เลือกได้หลายรูป (ไม่บังคับ)</p>
 <label class="ev-file"><span>เลือกรูปจากเครื่อง</span><input id="evidencePhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="evidenceHelp"></label>
-<output id="evidenceStatus" aria-live="polite"></output><ul id="evidenceList" class="ev-grid"></ul>
+<output id="evidenceStatus" aria-live="polite"></output><label class="inline8" id="evidenceReview" hidden><input id="evidenceAcknowledge" type="checkbox">ยืนยันใช้เฉพาะรูปที่แนบสำเร็จ</label><ul id="evidenceList" class="ev-grid"></ul>
 <small>หน้าทดสอบจะแสดงรูปตัวอย่างก่อนส่งเท่านั้น ยังไม่อัปโหลดขึ้นไดรฟ์หรือบันทึกลงชีต</small></section>
 <div class="full8-actions"><button type="submit">ตรวจและบันทึกตัวอย่าง</button><button type="button" id="fillSample8" class="secondary">ใส่ข้อมูลตัวอย่าง</button></div>
 <output id="form8Status" aria-live="polite" tabindex="-1"></output><div class="full8-result" id="full8Receipt" hidden></div>
@@ -107,8 +107,8 @@ function form8PreviewPayload(form) {
 
 const evidenceLimits=Object.freeze({count:6,rawBytes:25*1024*1024,bytes:1000000,edge:1600,minEdge:700});
 const evidenceTypes=new Set(['image/jpeg','image/png','image/webp']);
-const evidenceState={pending:false,photos:[]};
-const evidenceInput=byId('evidencePhotos'), evidenceList=byId('evidenceList'), evidenceStatus=byId('evidenceStatus');
+const evidenceState={pending:false,photos:[],skipped:[]};
+const evidenceInput=byId('evidencePhotos'), evidenceList=byId('evidenceList'), evidenceStatus=byId('evidenceStatus'), evidenceReview=byId('evidenceReview'), evidenceAcknowledge=byId('evidenceAcknowledge');
 function signatureOfEvidence(bytes){
   const u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
   if(u.length>=3&&u[0]===255&&u[1]===216&&u[2]===255)return 'image/jpeg';
@@ -154,7 +154,9 @@ function renderEvidence(message=''){
     remove.addEventListener('click',()=>{const at=evidenceState.photos.indexOf(photo);if(at<0||evidenceState.pending)return;URL.revokeObjectURL(photo.url);evidenceState.photos.splice(at,1);renderEvidence();});
     item.append(image,label,remove);evidenceList.append(item);
   });
-  evidenceStatus.textContent=message||(evidenceState.photos.length?'แนบแล้ว '+evidenceState.photos.length+' รูป':'ยังไม่ได้แนบรูป');
+  evidenceReview.hidden=!evidenceState.skipped.length;
+  evidenceAcknowledge.disabled=evidenceState.pending;
+  evidenceStatus.textContent=message||('แนบพร้อมใช้ '+evidenceState.photos.length+' รูป'+(evidenceState.skipped.length?' · ยังไม่ได้แนบ '+evidenceState.skipped.length+' รูป: '+evidenceState.skipped.map(x=>x.name+' ('+x.reason+')').join(', '):''));
 }
 evidenceInput.addEventListener('change',async ()=>{
   if(evidenceState.pending)return;
@@ -162,26 +164,29 @@ evidenceInput.addEventListener('change',async ()=>{
   if(!files.length)return;
   evidenceInput.value='';evidenceInput.disabled=true;evidenceState.pending=true;
   renderEvidence('กำลังเตรียมรูป…');
-  const errors=[];
+  let duplicates=0;
+  const skip=(key,name,reason)=>{if(!evidenceState.skipped.some(x=>x.key===key))evidenceState.skipped.push({key,name,reason});evidenceAcknowledge.checked=false;};
   try{
     for(const f of files){
-      if(evidenceState.photos.length>=evidenceLimits.count){errors.push('แนบได้สูงสุด '+evidenceLimits.count+' รูป');break;}
       const key=f.name+'\u0000'+f.size+'\u0000'+f.lastModified;
-      if(evidenceState.photos.some(photo=>photo.key===key))continue;
+      if(evidenceState.photos.some(photo=>photo.key===key)){duplicates++;continue;}
+      if(evidenceState.photos.length>=evidenceLimits.count){skip(key,f.name,'เกินจำนวนสูงสุด');continue;}
       try{
         const blob=await readEvidenceImage(f);
         evidenceState.photos.push({key,name:f.name,blob,url:URL.createObjectURL(blob)});
-      }catch(err){errors.push(f.name+': '+(err?.message||'เตรียมรูปไม่สำเร็จ'));}
+        evidenceState.skipped=evidenceState.skipped.filter(x=>x.key!==key);
+      }catch(err){skip(key,f.name,err?.message||'เตรียมรูปไม่สำเร็จ');}
     }
   }finally{
     evidenceState.pending=false;evidenceInput.disabled=false;
-    renderEvidence(errors.length?'แนบแล้ว '+evidenceState.photos.length+' รูป · '+errors.join(' · '):'');
+    renderEvidence();if(duplicates)evidenceStatus.textContent+=' · ไม่นับรูปซ้ำ '+duplicates+' รูป';
   }
 });
 renderEvidence();
 // The test payload includes only safe metadata; file bodies stay in browser memory.
 function previewEvidenceMetadata(){
   if(evidenceState.pending)throw new Error('รอให้เตรียมรูปเสร็จก่อน');
+  if(evidenceState.skipped.length&&!evidenceAcknowledge.checked)throw new Error('มีรูปที่แนบไม่สำเร็จ กรุณาตรวจรายการรูปและยืนยันก่อนบันทึก');
   return evidenceState.photos.map(({blob},index)=>({position:index+1,mime:blob.type,bytes:blob.size}));
 }
 
@@ -269,14 +274,25 @@ byId('addSupervisor').addEventListener('click',()=>addSupervisor8());
 addSupervisor8();
 function trim8(v){return String(v==null?'':v).trim();}
 function iso8(value){
-  const s=trim8(value);
+  const s=trim8(value).replace(/[๐-๙]/g,c=>String(c.charCodeAt(0)-0x0e50));
   const a=s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   const b=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-  if(!a&&!b)return '';
-  let y=Number(a?a[1]:b[3]),m=Number(a?a[2]:b[2]),d=Number(a?a[3]:b[1]);if(y>=2400)y-=543;
+  const th=s.match(/^(\d{1,2})\s+([^\d]+?)\s+(\d{4})$/);
+  const long=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+  const short=['มค','กพ','มีค','เมย','พค','มิย','กค','สค','กย','ตค','พย','ธค'];
+  const month=th?th[2].replace(/[.\s]/g,''):'';
+  if(!a&&!b&&!th)return '';
+  let y=Number(a?a[1]:b?b[3]:th[3]),m=a?Number(a[2]):b?Number(b[2]):Math.max(long.indexOf(month),short.indexOf(month))+1,d=Number(a?a[3]:b?b[1]:th[1]);
+  if(y>=2400)y-=543;
   if(y<1900||y>2200||m<1||m>12||d<1||d>31)return '';
   const dt=new Date(Date.UTC(y,m-1,d));if(dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d)return '';
   return dt.toISOString().slice(0,10);
+}
+const optionalDates8=['purchaseOrderDate','contractSigningDate'];
+function syncDate8(key){const field=byId(key),missing=byId(key+'Missing').checked;field.disabled=missing;field.required=!missing;}
+for(const key of optionalDates8)byId(key+'Missing').addEventListener('change',()=>syncDate8(key));
+function setOptionalDate8(key,value){
+ const date=iso8(value);byId(key+'Missing').checked=trim8(value)==='-';byId(key).value=date;syncDate8(key);
 }
 function duration8(first,last){return Math.round((Date.parse(last)-Date.parse(first))/86400000)+1;}
 function dateLabel8(d){if(!d||d==='-')return '—';const [y,m,x]=d.split('-');return x+'/'+m+'/'+(Number(y)+543);}
@@ -288,7 +304,8 @@ function toTestPayload8(form){
     payload[key]=trim8(payload[key]);if(!payload[key])throw Error('กรุณากรอกข้อความในช่องบังคับให้ครบ');
   }
   for(const [key,label] of [['purchaseOrderDate','วันที่ใบสั่ง'],['contractSigningDate','วันที่ลงนามในสัญญา']]){
-    const value=trim8(payload[key]);if(value==='-'){payload[key]='-';continue;}
+    if(byId(key+'Missing').checked){payload[key]='-';delete payload[key+'Missing'];continue;}
+    const value=trim8(payload[key]);
     const day=iso8(value);if(!day)throw Error(label+': ใช้รูปแบบ วว/ดด/ปปปป หรือ -');payload[key]=day;
   }
   for(const key of ['purchaseOrderNumber','contractNumber']){payload[key]=trim8(payload[key]);if(!payload[key])throw Error('เลขที่ใบสั่งและเลขที่สัญญาต้องระบุ หรือใส่ - ถ้าไม่มี');}
@@ -310,11 +327,13 @@ function toTestPayload8(form){
   if(!payload.supervisorsPeople.length||payload.supervisorsPeople.some(x=>!x.name||!x.position))throw Error('กรุณาระบุชื่อและตำแหน่งของผู้ควบคุมงาน');
   payload.supervisorsData=JSON.stringify(payload.supervisorsPeople.map(x=>x.name));
   payload.evidencePhotos=previewEvidenceMetadata();
+  payload.evidenceSkippedCount=evidenceState.skipped.length;
   return payload;
 }
 function fillFixture8(){
- const fixture={budgetYear:'2570',location:'พื้นที่ตัวอย่าง อาคารทดสอบ',category:'งานภูมิทัศน์และสิ่งแวดล้อม',pwiCode:'TEST-P-08',subject:'ควบคุมงานปรับปรุงพื้นที่ตัวอย่าง',companyName:'บริษัทตัวอย่าง (ไม่ใช่ข้อมูลจริง)',contractNumber:'-',contractSigningDate:'-',purchaseOrderNumber:'PO-TEST-01',purchaseOrderDate:'01/12/2569',contractValue:'90,000.00',installmentAmount:'12,500.75',contractStart:'2026-12-01',contractEnd:'2027-01-30',contractVisits:'4',currentVisit:'2',workStart:'2026-12-20',workEnd:'2026-12-20',expectedWorkers:'3',actualWorkers:'3',committeeChair:'ประธาน ตัวอย่าง',committeeChairPosition:'ตำแหน่งประธานตัวอย่าง',chiefSupervisor:'หัวหน้า ตัวอย่าง',chiefSupervisorPosition:'ตำแหน่งหัวหน้าตัวอย่าง',healthCheckType:'ไม่เกี่ยวข้อง',healthCheckResult:'ไม่เกี่ยวข้อง',coshem:'ผ่าน / ดำเนินการแล้ว',criminalCheck:'ไม่เกี่ยวข้อง',drugTest:'ไม่เกี่ยวข้อง',workPermit:'ไม่เกี่ยวข้อง',permitStatus:'ไม่เกี่ยวข้อง',ppe:'ตรวจหมวกและรองเท้านิรภัย',sdsStatus:'ไม่เกี่ยวข้อง',sdsName:'-',hazardType:'-',changeTypeInput:'not-applicable',jobStatus:'แล้วเสร็จ เป็นไปตามเงื่อนไขของสัญญา',jobDetails:'ตรวจความเรียบร้อยตามขอบเขตของงวดตัวอย่าง',meetingRequirement:'ไม่จำเป็น',submissionInstallment:'2',submissionDate:'2026-12-22',submissionLetterNo:'TEST-002',submissionLetterDate:'2026-12-21'};
+ const fixture={budgetYear:'2570',location:'พื้นที่ตัวอย่าง อาคารทดสอบ',category:'งานภูมิทัศน์และสิ่งแวดล้อม',pwiCode:'TEST-P-08',subject:'ควบคุมงานปรับปรุงพื้นที่ตัวอย่าง',companyName:'บริษัทตัวอย่าง (ไม่ใช่ข้อมูลจริง)',contractNumber:'-',contractSigningDate:'6 ธันวาคม 2569',purchaseOrderNumber:'PO-TEST-01',purchaseOrderDate:'01/12/2569',contractValue:'90,000.00',installmentAmount:'12,500.75',contractStart:'2026-12-01',contractEnd:'2027-01-30',contractVisits:'4',currentVisit:'2',workStart:'2026-12-20',workEnd:'2026-12-20',expectedWorkers:'3',actualWorkers:'3',committeeChair:'ประธาน ตัวอย่าง',committeeChairPosition:'ตำแหน่งประธานตัวอย่าง',chiefSupervisor:'หัวหน้า ตัวอย่าง',chiefSupervisorPosition:'ตำแหน่งหัวหน้าตัวอย่าง',healthCheckType:'ไม่เกี่ยวข้อง',healthCheckResult:'ไม่เกี่ยวข้อง',coshem:'ผ่าน / ดำเนินการแล้ว',criminalCheck:'ไม่เกี่ยวข้อง',drugTest:'ไม่เกี่ยวข้อง',workPermit:'ไม่เกี่ยวข้อง',permitStatus:'ไม่เกี่ยวข้อง',ppe:'ตรวจหมวกและรองเท้านิรภัย',sdsStatus:'ไม่เกี่ยวข้อง',sdsName:'-',hazardType:'-',changeTypeInput:'not-applicable',jobStatus:'แล้วเสร็จ เป็นไปตามเงื่อนไขของสัญญา',jobDetails:'ตรวจความเรียบร้อยตามขอบเขตของงวดตัวอย่าง',meetingRequirement:'ไม่จำเป็น',submissionInstallment:'4',submissionDate:'2026-12-22',submissionLetterNo:'TEST-002',submissionLetterDate:'2026-12-21'};
  for(const [key,value] of Object.entries(fixture)){
+   if(optionalDates8.includes(key)){setOptionalDate8(key,value);continue;}
    const control=byId(key)||fullForm.elements.namedItem(key);if(control)control.value=value;
  }
  const first=byId('supervisorsGrid').firstElementChild;
@@ -329,7 +348,7 @@ function renderReceipt8(record){
  const money=new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
  const amount=v=>v==='-'?'—':money.format(Number(v))+' บาท';
  const list=buildControl('dl');
- const fields=[['ผู้บันทึก',record.recorderName+' · '+record.department],['เรื่องที่ดำเนินการ',record.subject],['ใบสั่ง / วันที่',record.purchaseOrderNumber+' / '+dateLabel8(record.purchaseOrderDate)],['สัญญา / วันที่',record.contractNumber+' / '+dateLabel8(record.contractSigningDate)],['มูลค่าสุทธิ (รวม VAT)',amount(record.contractValue)],['มูลค่ารายงวด (รวม VAT)',amount(record.installmentAmount)],['เข้าดำเนินการครั้งที่',record.currentVisit],['ผลหมวด 4',record.changeTypeDetail+' · '+record.impactLevel],['รูปหลักฐาน',record.evidencePhotos.length+' รูป']];
+ const fields=[['ผู้บันทึก',record.recorderName+' · '+record.department],['เรื่องที่ดำเนินการ',record.subject],['ใบสั่ง / วันที่',record.purchaseOrderNumber+' / '+dateLabel8(record.purchaseOrderDate)],['สัญญา / วันที่',record.contractNumber+' / '+dateLabel8(record.contractSigningDate)],['มูลค่าสุทธิ (รวม VAT)',amount(record.contractValue)],['มูลค่ารายงวด (รวม VAT)',amount(record.installmentAmount)],['เข้าดำเนินการครั้งที่ / แผนงาน',record.currentVisit],['บริษัทส่งงานงวดที่',record.submissionInstallment||'—'],['วันที่บนหนังสือบริษัท',dateLabel8(record.submissionLetterDate)],['วันที่บริษัทส่งงานจริง',dateLabel8(record.submissionDate)],['ผลหมวด 4',record.changeTypeDetail+' · '+record.impactLevel],['รูปหลักฐาน',record.evidencePhotos.length+' รูปพร้อมใช้'+(record.evidenceSkippedCount?' · ไม่รวม '+record.evidenceSkippedCount+' รูป':'')]];
  for(const [label,value] of fields)list.append(buildControl('dt',label),buildControl('dd',value));
  area.append(list,buildControl('p','ข้อมูลนี้อยู่ในหน้าทดสอบเท่านั้น ไม่ได้ส่งเข้า Google Sheets หรือ Drive'));
 }
