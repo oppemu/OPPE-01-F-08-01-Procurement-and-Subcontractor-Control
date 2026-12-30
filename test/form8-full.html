@@ -8,7 +8,7 @@
 textarea{width:100%;border:1px solid var(--line);border-radius:8px;font:inherit;padding:8px;color:var(--ink);resize:vertical}fieldset{border:1px solid var(--line);border-radius:8px;margin:14px 0;padding:10px;min-inline-size:0}legend{font-weight:700}.full8-supervisor{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,172px),1fr));gap:8px;margin-bottom:8px;align-items:end}button.secondary{background:#edf4ff;color:#163567;border:1px solid var(--line)}button.secondary:hover{background:#dce9f9}.full8-actions{display:flex;flex-wrap:wrap;gap:8px}output:focus{outline:none}.full8-result{border:1px solid var(--line);background:#f2f7ff;border-radius:10px;padding:10px 14px;margin-top:12px}.full8-result dt{font-weight:700}.full8-result dd{margin:0 0 6px;overflow-wrap:anywhere}.full8-result img{max-width:min(140px,100%);margin:5px;border-radius:5px}.profile-fields{max-width:100%}[hidden]{display:none!important}</style></head><body><main>
 <span class="tag">หน้าทดสอบ · ไม่บันทึกลงชีต</span><h1>ฟอร์มจ้างเหมา OPPE-01-F-08-01</h1>
 <p class="legend"><span class="star">*</span> หมายถึงช่องที่ต้องกรอกก่อนส่ง ถ้าไม่มีเอกสาร ให้ใส่ขีดกลาง <span class="nowrap">(-)</span> เฉพาะช่องที่ระบุว่าใส่ได้</p>
-<section id="full8Login"><h2>เข้าสู่ระบบ</h2><p class="legend">จำลองการเติมชื่อ ตำแหน่ง และหน่วยงานจากบัญชีผู้กรอก ข้อมูลไม่ออกจากหน้าเว็บนี้</p><button id="full8Enter" type="button">เข้าสู่ระบบ (บัญชีทดสอบ)</button></section><form id="form8Preview" onsubmit="return false" hidden><section><h2>1. ข้อมูลผู้กรอกแบบฟอร์ม</h2><p class="legend">ตัวอย่างดึงข้อมูลจากบัญชีเข้าสู่ระบบ โดยไม่ให้กรอกซ้ำ หน้าทดสอบนี้ใช้ข้อมูลสมมติ ไม่อ่านชื่อหรืออีเมลจริง</p><div class="grid"><label><span>ชื่อผู้กรอก <span class="star" aria-hidden="true">*</span></span><input type="text" id="recorderName" name="recorderName" required  readonly></label><label><span>ตำแหน่ง <span class="star" aria-hidden="true">*</span></span><input type="text" id="position" name="position" required  readonly></label><label><span>หน่วยงาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="department" name="department" required  readonly></label><label><span>วันที่บันทึก <span class="star" aria-hidden="true">*</span></span><input type="date" id="entryDate" name="entryDate" required  ></label></div></section>
+<section id="full8Login"><h2>เข้าสู่ระบบ</h2><p class="legend">จำลองการเติมชื่อ ตำแหน่ง และหน่วยงานจากบัญชีผู้กรอก ข้อมูลไม่ออกจากหน้าเว็บนี้</p><button id="full8Enter" type="button" aria-describedby="full8LoginStatus">เข้าสู่ระบบ (บัญชีทดสอบ)</button><output id="full8LoginStatus" aria-live="polite"></output></section><form id="form8Preview" onsubmit="return false" hidden><section><h2>1. ข้อมูลผู้กรอกแบบฟอร์ม</h2><p class="legend">ชื่อ ตำแหน่ง และหน่วยงานจะเติมจากบัญชีผู้กรอก หน้าทดสอบนี้ไม่ส่งรายงานเข้าชีต</p><div class="grid"><label><span>ชื่อผู้กรอก <span class="star" aria-hidden="true">*</span></span><input type="text" id="recorderName" name="recorderName" required  readonly></label><label><span>ตำแหน่ง <span class="star" aria-hidden="true">*</span></span><input type="text" id="position" name="position" required  readonly></label><label><span>หน่วยงาน <span class="star" aria-hidden="true">*</span></span><input type="text" id="department" name="department" required  readonly></label><label><span>วันที่บันทึก <span class="star" aria-hidden="true">*</span></span><input type="date" id="entryDate" name="entryDate" required  ></label></div></section>
 <section><h2>2. รายละเอียดงาน สัญญา และใบสั่ง</h2>
 <div class="grid"><label><span>ปีงบประมาณของสัญญา <span class="star" aria-hidden="true">*</span></span><select id="budgetYear" name="budgetYear" required  ><option value="">เลือก</option><option>2568</option><option>2569</option><option>2570</option><option>2571</option></select></label><label><span>สถานที่ดำเนินการ <span class="star" aria-hidden="true">*</span></span><input type="text" id="location" name="location" required aria-describedby="locationHelp" ><small id="locationHelp">กรอกชื่อพื้นที่หรืออาคารที่ไปควบคุมงาน</small></label><label><span>หมวดหมู่งาน <span class="star" aria-hidden="true">*</span></span><select id="category" name="category" required  ><option value="">เลือก</option><option>งานภูมิทัศน์และสิ่งแวดล้อม</option><option>สาธารณูปโภคและระบบอาคาร</option><option>จราจรและความปลอดภัย</option><option>บริหารพื้นที่และบริการ</option><option>อื่น ๆ</option></select></label><label><span>รหัสระเบียบปฏิบัติ (P/WI) <span class="star" aria-hidden="true">*</span></span><input type="text" id="pwiCode" name="pwiCode" required aria-describedby="pwiCodeHelp" ><small id="pwiCodeHelp">ระบุรหัสที่ใช้กับงานนี้</small></label><label><span>เรื่องที่ดำเนินการ <span class="star" aria-hidden="true">*</span></span><input type="text" id="subject" name="subject" required aria-describedby="subjectHelp" ><small id="subjectHelp">ใช้ชื่อเรื่องหรือชื่องานจริงตามเอกสาร</small></label><label><span>ชื่อบริษัทผู้รับจ้าง <span class="star" aria-hidden="true">*</span></span><input type="text" id="companyName" name="companyName" required  ></label>
 <label><span>เลขที่ใบสั่ง (PO) <span class="star" aria-hidden="true">*</span></span><input id="purchaseOrderNumber" name="purchaseOrderNumber" required aria-describedby="purchaseOrderNumberHelp"><small id="purchaseOrderNumberHelp">ดูช่องเลขที่ใบสั่งบนใบ PO หรือใส่ - ถ้าไม่มี</small></label>
@@ -211,7 +211,50 @@ function revealForm8(profile) {
   byId('entryDate').value=['year','month','day'].map(key=>parts.find(x=>x.type===key).value).join('-');
   byId('full8Login').hidden=true;fullForm.hidden=false;byId('entryDate').focus();
 }
-byId('full8Enter').addEventListener('click',()=>revealForm8(demoIdentity));
+
+function createForm8ProfileFlow({config,onProfile,onStatus,host=window}){
+  let attempt=null;
+  function clear(){if(!attempt)return;const a=attempt;attempt=null;host.clearInterval(a.timer);try{a.popup.close();}catch(_){}}
+  function fail(key){clear();onStatus(key,false);}
+  function start(){
+    if(attempt)return;
+    if(!config){fail('unavailable');return;}
+    const endpoint=new URL(config.url),sender=new URL(config.origin);
+    if(endpoint.origin!=='https://script.google.com'||!/^\/(?:a\/macros\/mahidol\.ac\.th\/)?macros\/s\/[\w-]+\/exec$|^\/a\/macros\/mahidol\.ac\.th\/s\/[\w-]+\/exec$/.test(endpoint.pathname)||
+       sender.protocol!=='https:'||sender.port||!(sender.hostname==='script.google.com'||sender.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/.test(sender.hostname))){
+      fail('unavailable');return;
+    }
+    const nonce=Array.from(host.crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+    endpoint.searchParams.set('nonce',nonce);
+    const popup=host.open(endpoint.href,'_blank','popup,width=560,height=700');
+    if(!popup){fail('popup');return;}
+    const a={popup,nonce,origin:sender.origin,timer:null,until:Date.now()+120000};
+    attempt=a;onStatus('pending',true);
+    a.timer=host.setInterval(()=>{if(attempt!==a)return;if(Date.now()>=a.until)fail('timeout');else if(a.popup.closed)fail('closed');},500);
+  }
+  function accept(ev){
+    const a=attempt;if(!a||ev.origin!==a.origin||!ev.source)return;
+    try{if(ev.source!==a.popup&&ev.source.top!==a.popup)return;}catch(_){return;}
+    const data=ev.data;if(!data||data.kind!=='form8-profile-v1'||data.nonce!==a.nonce)return;
+    if(data.status!=='ok'){fail(data.status==='not_found'?'not_found':'denied');return;}
+    const input=data.profile;
+    const clean=x=>typeof x==='string'&&x.trim().length<=180?x.trim():'';
+    const profile={recorderName:clean(input?.recorderName),position:clean(input?.position),department:clean(input?.department),email:clean(input?.email).toLowerCase()};
+    if(!profile.recorderName||!profile.position||!profile.department||!/^[-a-z0-9._+]+@mahidol\.ac\.th$/.test(profile.email)){fail('invalid');return;}
+    clear();onStatus('ok',false);onProfile(Object.freeze(profile));
+  }
+  host.addEventListener('message',accept);
+  return Object.freeze({start,dispose(){clear();host.removeEventListener('message',accept);}});
+}
+
+ // Fill this only after the Mahidol-only Test broker is deployed and its exact
+ // sender origin is verified. No secrets or personal records belong here.
+ const testMahidolBroker=null;
+ const loginButton=byId('full8Enter'),loginStatus=byId('full8LoginStatus');
+ const loginMessages=Object.freeze({pending:'กำลังรอผลการเข้าสู่ระบบกับ Google…',popup:'เบราว์เซอร์ปิดกั้นหน้าต่างเข้าสู่ระบบ กรุณาอนุญาตป๊อปอัปแล้วลองใหม่',closed:'หน้าต่างเข้าสู่ระบบปิดก่อนส่งข้อมูลกลับ ลองเข้าสู่ระบบอีกครั้ง',timeout:'ยังไม่ได้รับผลการเข้าสู่ระบบ กรุณาลองใหม่',not_found:'เข้าสู่ระบบแล้ว แต่ไม่พบรายชื่อผู้กรอกในทะเบียน',denied:'ระบบยืนยันบัญชีมหิดลไม่ได้',invalid:'ข้อมูลผู้กรอกไม่ครบ กรุณาตรวจสอบทะเบียนรายชื่อ',unavailable:'ยังไม่ได้เชื่อมระบบบัญชีมหิดลในหน้าทดสอบ',ok:''});
+ const liveProfileFlow=createForm8ProfileFlow({config:testMahidolBroker,onProfile:revealForm8,onStatus(key,waiting){loginButton.disabled=waiting;loginStatus.textContent=loginMessages[key]||'';}});
+ if(testMahidolBroker)loginButton.textContent='เข้าสู่ระบบ';
+ loginButton.addEventListener('click',()=>testMahidolBroker?liveProfileFlow.start():revealForm8(demoIdentity));
 function buildControl(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el;}
 function addSupervisor8(name='',position=''){
   if(byId('supervisorsGrid').childElementCount>=12)return;
