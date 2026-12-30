@@ -13,6 +13,26 @@
   const select = document.createElement('select');select.setAttribute('aria-label','เลือกฉบับร่าง');
   const priorPhotos = document.createElement('div');priorPhotos.setAttribute('aria-label','รูปที่บันทึกไว้แล้ว');
   restore.before(panel);panel.append(select);restore.before(priorPhotos);
+  const choices=document.createElement('details');const title=document.createElement('summary');
+  title.textContent='ระบุช่องที่ไม่มีข้อมูล (-)';choices.append(title);save.before(choices);
+  const nsel=document.createElement('select');nsel.setAttribute('aria-label','เลือกช่องที่ไม่มีข้อมูล');
+  const no=document.createElement('button');no.type='button';no.textContent='ใส่ - ในช่องนี้';
+  choices.append(nsel,no);
+  const missingValue=el=>el?.dataset.form8Na==='1'?'-':hint(el?.value);
+  function missingChoices(){
+    const keep=nsel.value;nsel.replaceChildren();
+    for(const n of fields){const el=field(n);if(!el||missingValue(el))continue;
+      const option=document.createElement('option');option.value=n;
+      const label=el.labels?.[0]?.textContent||el.parentElement?.querySelector('label')?.textContent||
+        el.closest('.form-group')?.querySelector('label')?.textContent||el.getAttribute('placeholder')||n;
+      option.textContent=label.trim();nsel.append(option);
+    }
+    if([...nsel.options].some(o=>o.value===keep))nsel.value=keep;
+    no.disabled=!nsel.options.length;
+  }
+  choices.addEventListener('toggle',()=>{if(choices.open)missingChoices();});
+  form.addEventListener('input',e=>{if(e.target?.dataset?.form8Na==='1'&&e.target.value!=='-')delete e.target.dataset.form8Na;});
+  no.addEventListener('click',()=>{const el=field(nsel.value);if(!el)return;el.dataset.form8Na='1';el.value='-';el.removeAttribute('data-date');message('ใส่ - ในช่อง '+nsel.selectedOptions[0]?.textContent+' แล้ว');missingChoices();});
   let id = '', keep = [], lastEmail = '', saving = false, loaded = false;
   const message = s => {status.textContent=s;};
   const endpoint = (name,...args) => new Promise((resolve,reject)=>{
@@ -31,7 +51,7 @@
   }
   function useFields(o){
     fields.forEach(n=>{
-      const el=field(n);if(!el)return;el.value=o[n]??'';
+      const el=field(n);if(!el)return;delete el.dataset.form8Na;el.value=o[n]??'';if(o[n]==='-'&&el.value!=='-')el.dataset.form8Na='1';
       el.removeAttribute('data-date');
       if(/^\d{4}-\d{2}-\d{2}$/.test(el.value))el.setAttribute('data-date',el.value);
     });
@@ -77,7 +97,7 @@
       localId=crypto.randomUUID();id=localId;remember(id);
     }
     const data={};for(const n of fields){
-      const el=field(n),v=hint(el?.value);
+      const el=field(n),v=missingValue(el);
       if(el&&String(el.value).trim()==='ไม่มี')el.value='-';
       data[n]=el?.getAttribute('data-date')&&v!=='-'?el.getAttribute('data-date'):v;
     }
