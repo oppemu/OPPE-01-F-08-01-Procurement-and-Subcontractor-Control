@@ -151,7 +151,7 @@ function renderEvidence(message=''){
     const image=document.createElement('img');image.src=photo.url;image.alt='รูปหลักฐาน '+(index+1);
     const label=document.createElement('span');label.textContent=photo.name;
     const remove=document.createElement('button');remove.type='button';remove.textContent='เอารูปออก';remove.disabled=evidenceState.pending;remove.setAttribute('aria-label','เอารูป '+photo.name+' ออก');
-    remove.addEventListener('click',()=>{const at=evidenceState.photos.indexOf(photo);if(at<0||evidenceState.pending)return;URL.revokeObjectURL(photo.url);evidenceState.photos.splice(at,1);renderEvidence();});
+    remove.addEventListener('click',()=>{const at=evidenceState.photos.indexOf(photo);if(at<0||evidenceState.pending)return;URL.revokeObjectURL(photo.url);evidenceState.photos.splice(at,1);clearTestReceipt8();renderEvidence();});
     item.append(image,label,remove);evidenceList.append(item);
   });
   evidenceReview.hidden=!evidenceState.skipped.length;
@@ -162,6 +162,7 @@ evidenceInput.addEventListener('change',async ()=>{
   if(evidenceState.pending)return;
   const files=Array.from(evidenceInput.files||[]);
   if(!files.length)return;
+  clearTestReceipt8();
   evidenceInput.value='';evidenceInput.disabled=true;evidenceState.pending=true;
   renderEvidence('กำลังเตรียมรูป…');
   let duplicates=0;
@@ -267,10 +268,10 @@ function addSupervisor8(name='',position=''){
   function cell(label,klass,value){const cap=buildControl('label',label),control=buildControl('input');control.type='text';control.required=true;control.className=klass;control.value=value;cap.append(control);return cap;}
   row.append(cell('ชื่อผู้ควบคุมงาน '+i,'test-supervisor-name',name),cell('ตำแหน่ง','test-supervisor-position',position));
   const remove=buildControl('button','เอารายชื่อออก');remove.type='button';remove.className='secondary';
-  remove.addEventListener('click',()=>{if(byId('supervisorsGrid').childElementCount>1)row.remove();});
+  remove.addEventListener('click',()=>{if(byId('supervisorsGrid').childElementCount>1){row.remove();clearTestReceipt8();}});
   row.append(remove);byId('supervisorsGrid').append(row);
 }
-byId('addSupervisor').addEventListener('click',()=>addSupervisor8());
+byId('addSupervisor').addEventListener('click',()=>{addSupervisor8();clearTestReceipt8();});
 addSupervisor8();
 function trim8(v){return String(v==null?'':v).trim();}
 function iso8(value){
@@ -331,6 +332,7 @@ function toTestPayload8(form){
   return payload;
 }
 function fillFixture8(){
+ clearTestReceipt8();
  const fixture={budgetYear:'2570',location:'พื้นที่ตัวอย่าง อาคารทดสอบ',category:'งานภูมิทัศน์และสิ่งแวดล้อม',pwiCode:'TEST-P-08',subject:'ควบคุมงานปรับปรุงพื้นที่ตัวอย่าง',companyName:'บริษัทตัวอย่าง (ไม่ใช่ข้อมูลจริง)',contractNumber:'-',contractSigningDate:'6 ธันวาคม 2569',purchaseOrderNumber:'PO-TEST-01',purchaseOrderDate:'01/12/2569',contractValue:'90,000.00',installmentAmount:'12,500.75',contractStart:'2026-12-01',contractEnd:'2027-01-30',contractVisits:'4',currentVisit:'2',workStart:'2026-12-20',workEnd:'2026-12-20',expectedWorkers:'3',actualWorkers:'3',committeeChair:'ประธาน ตัวอย่าง',committeeChairPosition:'ตำแหน่งประธานตัวอย่าง',chiefSupervisor:'หัวหน้า ตัวอย่าง',chiefSupervisorPosition:'ตำแหน่งหัวหน้าตัวอย่าง',healthCheckType:'ไม่เกี่ยวข้อง',healthCheckResult:'ไม่เกี่ยวข้อง',coshem:'ผ่าน / ดำเนินการแล้ว',criminalCheck:'ไม่เกี่ยวข้อง',drugTest:'ไม่เกี่ยวข้อง',workPermit:'ไม่เกี่ยวข้อง',permitStatus:'ไม่เกี่ยวข้อง',ppe:'ตรวจหมวกและรองเท้านิรภัย',sdsStatus:'ไม่เกี่ยวข้อง',sdsName:'-',hazardType:'-',changeTypeInput:'not-applicable',jobStatus:'แล้วเสร็จ เป็นไปตามเงื่อนไขของสัญญา',jobDetails:'ตรวจความเรียบร้อยตามขอบเขตของงวดตัวอย่าง',meetingRequirement:'ไม่จำเป็น',submissionInstallment:'4',submissionDate:'2026-12-22',submissionLetterNo:'TEST-002',submissionLetterDate:'2026-12-21'};
  for(const [key,value] of Object.entries(fixture)){
    if(optionalDates8.includes(key)){setOptionalDate8(key,value);continue;}
@@ -352,8 +354,18 @@ function renderReceipt8(record){
  for(const [label,value] of fields)list.append(buildControl('dt',label),buildControl('dd',value));
  area.append(list,buildControl('p','ข้อมูลนี้อยู่ในหน้าทดสอบเท่านั้น ไม่ได้ส่งเข้า Google Sheets หรือ Drive'));
 }
+function clearTestReceipt8(){
+ if(!testRecord)return;
+ testRecord=null;
+ const area=byId('full8Receipt');area.hidden=true;area.replaceChildren();
+ byId('form8Status').textContent='';
+}
+fullForm.addEventListener('input',clearTestReceipt8);
+fullForm.addEventListener('change',clearTestReceipt8);
+fullForm.addEventListener('invalid',clearTestReceipt8,true);
 fullForm.addEventListener('submit',e=>{
   e.preventDefault();
+  clearTestReceipt8();
   setAmountValidity(total,false);setAmountValidity(installment,true);
   if(!e.currentTarget.reportValidity())return;
   const out=byId('form8Status');
